@@ -1,0 +1,500 @@
+{
+  "version": 2,
+  "arch_map": {
+    "aarch64": "arm64",
+    "arm64": "arm64",
+    "armv8l": "arm64",
+    "armv7l": "armhf",
+    "armhf": "armhf",
+    "x86_64": "amd64",
+    "amd64": "amd64",
+    "i686": "i686",
+    "i386": "i686",
+    "loongarch64": "loong64",
+    "riscv64": "riscv64"
+  },
+  "providers": [
+    {
+      "id": "tuna",
+      "name": "Tsinghua TUNA",
+      "region": "cn",
+      "lxc": "https://mirrors.tuna.tsinghua.edu.cn/lxc-images",
+      "base": "https://mirrors.tuna.tsinghua.edu.cn",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "fedora": "/fedora",
+        "centos": "/centos-stream",
+        "almalinux": "/almalinux",
+        "rockylinux": "/rockylinux",
+        "oracle": "/oracle/linux",
+        "opensuse": "/opensuse",
+        "voidlinux": "/voidlinux",
+        "devuan": "/devuan",
+        "openeuler": "/openeuler",
+        "openwrt": "/openwrt",
+        "nixos": "/nix-channels",
+        "alt": "/altlinux"
+      }
+    },
+    {
+      "id": "nju",
+      "name": "Nanjing University",
+      "region": "cn",
+      "lxc": "https://mirror.nju.edu.cn/lxc-images",
+      "base": "https://mirror.nju.edu.cn",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "voidlinux": "/voidlinux",
+        "devuan": "/devuan"
+      }
+    },
+    {
+      "id": "bfsu",
+      "name": "BFSU",
+      "region": "cn",
+      "lxc": "https://mirrors.bfsu.edu.cn/lxc-images",
+      "base": "https://mirrors.bfsu.edu.cn",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "fedora": "/fedora",
+        "opensuse": "/opensuse",
+        "voidlinux": "/voidlinux"
+      }
+    },
+    {
+      "id": "iscas",
+      "name": "ISCAS",
+      "region": "cn",
+      "lxc": "https://mirror.iscas.ac.cn/lxc-images",
+      "base": "https://mirror.iscas.ac.cn",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "openeuler": "/openeuler"
+      }
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei Cloud",
+      "region": "cn",
+      "lxc": "https://mirrors.huaweicloud.com/lxc-images",
+      "base": "https://mirrors.huaweicloud.com",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "fedora": "/fedora",
+        "centos": "/centos",
+        "openeuler": "/openeuler",
+        "opensuse": "/opensuse",
+        "rockylinux": "/rockylinux"
+      }
+    },
+    {
+      "id": "tencent",
+      "name": "Tencent Cloud",
+      "region": "cn",
+      "lxc": "https://mirrors.cloud.tencent.com/lxc-images",
+      "base": "https://mirrors.cloud.tencent.com",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "centos": "/centos-stream"
+      }
+    },
+    {
+      "id": "aliyun",
+      "name": "Aliyun",
+      "region": "cn",
+      "lxc": "",
+      "base": "https://mirrors.aliyun.com",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "fedora": "/fedora",
+        "centos": "/centos-stream",
+        "almalinux": "/almalinux",
+        "rockylinux": "/rockylinux",
+        "opensuse": "/opensuse",
+        "voidlinux": "/voidlinux",
+        "openeuler": "/openeuler"
+      }
+    },
+    {
+      "id": "ustc",
+      "name": "USTC",
+      "region": "cn",
+      "lxc": "",
+      "base": "https://mirrors.ustc.edu.cn",
+      "repo_paths": {
+        "alpine": "/alpine",
+        "debian": "/debian",
+        "ubuntu": "/ubuntu",
+        "archlinux": "/archlinux",
+        "kali": "/kali",
+        "centos": "/centos",
+        "fedora": "/fedora",
+        "opensuse": "/opensuse",
+        "voidlinux": "/voidlinux",
+        "devuan": "/devuan",
+        "openeuler": "/openeuler"
+      }
+    },
+    {
+      "id": "lxc",
+      "name": "LinuxContainers",
+      "region": "global",
+      "lxc": "https://images.linuxcontainers.org",
+      "base": "",
+      "repo_paths": {}
+    }
+  ],
+  "distros": [
+    {
+      "id": "alpine",
+      "title": "Alpine Linux",
+      "lxc": "alpine",
+      "prefer": [
+        "3.24",
+        "3.23",
+        "edge"
+      ],
+      "pkg": "apk",
+      "shell": "/bin/sh",
+      "repo_path": "alpine",
+      "repo_kind": "apk",
+      "icon": "A",
+      "color": "#0d597f",
+      "note": "musl based, tiny footprint",
+      "icon_file": "alpine"
+    },
+    {
+      "id": "archlinux",
+      "title": "Arch Linux",
+      "lxc": "archlinux",
+      "prefer": [
+        "current"
+      ],
+      "pkg": "pacman",
+      "shell": "/bin/bash",
+      "repo_path": "archlinux",
+      "repo_kind": "pacman",
+      "icon": "Ar",
+      "color": "#1793d1",
+      "note": "rolling release with pacman",
+      "icon_file": "arch"
+    },
+    {
+      "id": "debian",
+      "title": "Debian",
+      "lxc": "debian",
+      "prefer": [
+        "trixie",
+        "forky",
+        "bookworm"
+      ],
+      "pkg": "apt",
+      "shell": "/bin/bash",
+      "repo_path": "debian",
+      "repo_kind": "apt",
+      "icon": "D",
+      "color": "#d70a53",
+      "note": "stable general purpose base",
+      "icon_file": "debian"
+    },
+    {
+      "id": "ubuntu",
+      "title": "Ubuntu",
+      "lxc": "ubuntu",
+      "prefer": [
+        "noble",
+        "resolute",
+        "jammy"
+      ],
+      "pkg": "apt",
+      "shell": "/bin/bash",
+      "repo_path": "ubuntu",
+      "repo_kind": "apt",
+      "icon": "U",
+      "color": "#e95420",
+      "note": "LTS and interim releases",
+      "icon_file": "ubuntu"
+    },
+    {
+      "id": "kali",
+      "title": "Kali Linux",
+      "lxc": "kali",
+      "prefer": [
+        "current"
+      ],
+      "pkg": "apt",
+      "shell": "/bin/bash",
+      "repo_path": "kali",
+      "repo_kind": "apt",
+      "icon": "K",
+      "color": "#268bff",
+      "note": "security tooling",
+      "icon_file": "kali"
+    },
+    {
+      "id": "fedora",
+      "title": "Fedora",
+      "lxc": "fedora",
+      "prefer": [
+        "45",
+        "44",
+        "43"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "fedora",
+      "repo_kind": "dnf",
+      "icon": "F",
+      "color": "#51a2da",
+      "note": "upstream of RHEL",
+      "icon_file": "fedora"
+    },
+    {
+      "id": "centos",
+      "title": "CentOS Stream",
+      "lxc": "centos",
+      "prefer": [
+        "10-Stream",
+        "9-Stream"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "centos",
+      "repo_kind": "dnf",
+      "icon": "C",
+      "color": "#932279",
+      "note": "RHEL rolling preview",
+      "icon_file": "centos"
+    },
+    {
+      "id": "almalinux",
+      "title": "AlmaLinux",
+      "lxc": "almalinux",
+      "prefer": [
+        "10",
+        "9",
+        "8"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "almalinux",
+      "repo_kind": "dnf",
+      "icon": "Al",
+      "color": "#0f4266",
+      "note": "RHEL compatible",
+      "icon_file": "almalinux"
+    },
+    {
+      "id": "rockylinux",
+      "title": "Rocky Linux",
+      "lxc": "rockylinux",
+      "prefer": [
+        "10",
+        "9",
+        "8"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "rockylinux",
+      "repo_kind": "dnf",
+      "icon": "R",
+      "color": "#10b981",
+      "note": "RHEL compatible",
+      "icon_file": "rockylinux"
+    },
+    {
+      "id": "oracle",
+      "title": "Oracle Linux",
+      "lxc": "oracle",
+      "prefer": [
+        "10",
+        "9",
+        "8"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "oracle",
+      "repo_kind": "dnf",
+      "icon": "O",
+      "color": "#c74634",
+      "note": "RHEL compatible with UEK",
+      "icon_file": "oracle"
+    },
+    {
+      "id": "openeuler",
+      "title": "openEuler",
+      "lxc": "openeuler",
+      "prefer": [
+        "24.03"
+      ],
+      "pkg": "dnf",
+      "shell": "/bin/bash",
+      "repo_path": "openeuler",
+      "repo_kind": "dnf",
+      "icon": "E",
+      "color": "#002fa7",
+      "note": "openEuler community distribution",
+      "icon_file": "openeuler"
+    },
+    {
+      "id": "opensuse",
+      "title": "openSUSE",
+      "lxc": "opensuse",
+      "prefer": [
+        "tumbleweed",
+        "16.1",
+        "16.0"
+      ],
+      "pkg": "zypper",
+      "shell": "/bin/bash",
+      "repo_path": "opensuse",
+      "repo_kind": "zypper",
+      "icon": "S",
+      "color": "#73ba25",
+      "note": "rolling Tumbleweed and Leap",
+      "icon_file": "opensuse"
+    },
+    {
+      "id": "devuan",
+      "title": "Devuan",
+      "lxc": "devuan",
+      "prefer": [
+        "excalibur",
+        "daedalus"
+      ],
+      "pkg": "apt",
+      "shell": "/bin/bash",
+      "repo_path": "devuan",
+      "repo_kind": "apt",
+      "icon": "Dv",
+      "color": "#4a5c6a",
+      "note": "Debian without systemd",
+      "icon_file": "devuan"
+    },
+    {
+      "id": "voidlinux",
+      "title": "Void Linux",
+      "lxc": "voidlinux",
+      "prefer": [
+        "current"
+      ],
+      "pkg": "xbps",
+      "shell": "/bin/bash",
+      "repo_path": "voidlinux",
+      "repo_kind": "xbps",
+      "icon": "V",
+      "color": "#478061",
+      "note": "runit init, xbps packages",
+      "icon_file": "void"
+    },
+    {
+      "id": "nixos",
+      "title": "NixOS",
+      "lxc": "nixos",
+      "prefer": [
+        "26.11",
+        "26.05",
+        "unstable"
+      ],
+      "pkg": "nix",
+      "shell": "/bin/bash",
+      "repo_path": "nixos",
+      "repo_kind": "nix",
+      "icon": "N",
+      "color": "#5277c3",
+      "note": "declarative package manager",
+      "icon_file": "nixos"
+    },
+    {
+      "id": "openwrt",
+      "title": "OpenWrt",
+      "lxc": "openwrt",
+      "prefer": [
+        "25.12",
+        "snapshot"
+      ],
+      "pkg": "opkg",
+      "shell": "/bin/sh",
+      "repo_path": "openwrt",
+      "repo_kind": "opkg",
+      "icon": "W",
+      "color": "#00b5e2",
+      "note": "router oriented busybox userland",
+      "icon_file": "openwrt"
+    },
+    {
+      "id": "alt",
+      "title": "ALT Linux",
+      "lxc": "alt",
+      "prefer": [
+        "p11",
+        "Sisyphus"
+      ],
+      "pkg": "apt",
+      "shell": "/bin/bash",
+      "repo_path": "alt",
+      "repo_kind": "apt",
+      "icon": "At",
+      "color": "#e11d48",
+      "note": "rpm based apt distribution",
+      "icon_file": "alt"
+    },
+    {
+      "id": "busybox",
+      "title": "BusyBox",
+      "lxc": "busybox",
+      "prefer": [
+        "1.38.0"
+      ],
+      "pkg": "none",
+      "shell": "/bin/sh",
+      "repo_path": "",
+      "repo_kind": "",
+      "icon": "B",
+      "color": "#f59e0b",
+      "note": "minimal single binary userland",
+      "icon_file": "busybox"
+    },
+    {
+      "id": "msys2",
+      "title": "MSYS2",
+      "prefer": [
+        "base"
+      ],
+      "pkg": "pacman",
+      "shell": "/usr/bin/bash",
+      "repo_kind": "pacman",
+      "icon": "M",
+      "icon_file": "msys2",
+      "color": "#6f42c1",
+      "note": "POSIX userland for Windows (replaces WSL)"
+    }
+  ]
+}

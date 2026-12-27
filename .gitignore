@@ -1,0 +1,35 @@
+# Build output
+build/
+dist/
+app/.gradle/
+app/build/
+app/app/build/
+app/local.properties
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Archives and downloaded images
+*.tar.gz
+*.tar.xz
+
+# Signing material: never commit a keystore or its passwords
+*.jks
+*.keystore
+keystore.properties
+app/keystore.properties
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+
+# Editor and OS noise
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+cmd/clawroot-installer/payload.zip
+build/
+dist/
+*.exe

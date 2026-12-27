@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0A0D14">
+<title>ClawRoot</title>
+<link rel="stylesheet" href="/vendor/xterm.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="/logo.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="logo" src="/logo.svg" alt="ClawRoot">
+    <div class="brand-text">
+      <strong>ClawRoot</strong>
+      <small id="statusline">connecting</small>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill" id="pill-region">cn</span>
+    <span class="pill" id="pill-arch">arm64</span>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="view-home">
+    <div class="section-head">
+      <h2>容器</h2>
+      <button class="ghost" id="btn-refresh">刷新</button>
+    </div>
+    <div class="cards" id="containers"></div>
+    <div class="empty" id="empty-containers">
+      <p>还没有容器</p>
+      <button class="primary" data-goto="install">安装第一个容器</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-install" hidden>
+    <div class="section-head">
+      <h2>发行版</h2>
+      <input id="distro-search" class="search" placeholder="搜索发行版">
+    </div>
+    <div class="segment" id="region-segment">
+      <button data-region="auto" class="on">自动</button>
+      <button data-region="cn">国内</button>
+      <button data-region="global">海外</button>
+    </div>
+    <div class="grid" id="distro-grid"></div>
+  </section>
+
+  <section class="view" id="view-files" hidden>
+    <div class="section-head">
+      <h2>文件</h2>
+      <select id="file-container" class="search"></select>
+    </div>
+    <div class="crumbs" id="file-crumbs"></div>
+    <div class="filelist" id="file-list"></div>
+  </section>
+
+  <section class="view" id="view-settings" hidden>
+    <div class="section-head"><h2>设置</h2></div>
+    <div class="card">
+      <h3>下载源</h3>
+      <div class="row"><label>区域</label>
+        <div class="segment small" id="cfg-region">
+          <button data-v="auto">自动</button><button data-v="cn">国内</button><button data-v="global">海外</button>
+        </div>
+      </div>
+      <div class="row col"><label>镜像优先级</label><div class="chips" id="cfg-providers"></div></div>
+      <div class="row"><label>下载重试</label><input id="cfg-retries" type="number" min="1" max="9"></div>
+    </div>
+    <div class="card">
+      <h3>容器完整性</h3>
+      <div class="row"><label>启动时检查完整性</label><span class="switch"><input type="checkbox" id="cfg-integrity"><i></i></span></div>
+      <div class="row"><label>深度校验（较慢）</label><span class="switch"><input type="checkbox" id="cfg-deep"><i></i></span></div>
+      <div class="row"><label>检测到损坏自动修复</label><span class="switch"><input type="checkbox" id="cfg-autorepair"><i></i></span></div>
+    </div>
+    <div class="card">
+      <h3>界面</h3>
+      <div class="row"><label>主题</label>
+        <div class="segment small" id="cfg-theme">
+          <button data-v="system">系统</button><button data-v="dark">深色</button><button data-v="light">浅色</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>共享盘</h3>
+      <div class="row"><label>导出目录</label><input id="cfg-drivedir" class="input"></div>
+      <div class="row"><label>挂载方式</label>
+        <div class="segment small" id="cfg-drivemode">
+          <button data-v="auto">自动</button><button data-v="bind">绑定</button><button data-v="mirror">镜像</button>
+        </div>
+      </div>
+      <div class="row"><label>打开应用时自动同步</label><span class="switch"><input type="checkbox" id="cfg-autodrive"><i></i></span></div>
+      <p class="hint">有 Root 时使用绑定挂载可实时查看容器文件；无 Root 时使用镜像同步。Android 11+ 需要为应用授予所有文件访问权限。</p>
+      <button class="primary" id="drive-sync">准备共享盘并同步</button>
+    </div>
+    <div class="card">
+      <h3>关于</h3>
+      <div class="row"><label>版本</label><span id="about-version">-</span></div>
+      <div class="row col"><label>数据目录</label><code id="about-home">-</code></div>
+      <div class="row col"><label>共享盘</label><code id="about-drive">-</code></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab on" data-goto="home"><span>▣</span>容器</button>
+  <button class="tab" data-goto="install"><span>＋</span>安装</button>
+  <button class="tab" data-goto="files"><span>▤</span>文件</button>
+  <button class="tab" data-goto="settings"><span>⚙</span>设置</button>
+</nav>
+
+<div class="terminal-shell" id="terminal-shell" hidden>
+  <div class="term-head">
+    <button id="term-back">‹</button>
+    <strong id="term-title">terminal</strong>
+    <button id="term-keys">⌨</button>
+  </div>
+  <div class="term-body" id="term-body"></div>
+  <div class="keybar" id="keybar" hidden>
+    <button data-key="Tab">Tab</button>
+    <button data-key="Escape">Esc</button>
+    <button data-key="\u0003">Ctrl-C</button>
+    <button data-key="\u0004">Ctrl-D</button>
+    <button data-key="|">|</button>
+    <button data-key="/">/</button>
+    <button data-key="-">-</button>
+    <button data-key="ArrowUp">↑</button>
+    <button data-key="ArrowDown">↓</button>
+    <button data-key="ArrowLeft">←</button>
+    <button data-key="ArrowRight">→</button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-head"><strong id="sheet-title"></strong><button id="sheet-close">×</button></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<div class="overlay" id="token-overlay" hidden>
+  <div class="card token-card">
+    <h3>访问令牌</h3>
+    <p class="hint">API 开启了令牌校验，请填写令牌。</p>
+    <input id="token-input" class="input" placeholder="token">
+    <button class="primary" id="token-save">保存</button>
+  </div>
+</div>
+
+<script src="/vendor/xterm.js"></script>
+<script src="/vendor/addon-fit.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

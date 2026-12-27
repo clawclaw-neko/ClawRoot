@@ -1,0 +1,27 @@
+# ClawRoot について
+
+ClawRoot は Android と Termux 向けの proot コンテナー管理ツールです。エンジンは Go で
+書かれており、小さな CLI とトークン保護されたローカル HTTP API として提供されます。
+Android アプリはネイティブ View アプリで、WebView もぼかしもガラスも使いません。
+
+- **パッケージ:** `io.clawroot.app`
+- **エンジンバイナリ:** `clawroot`
+- **Android のデータ:** アプリ専用領域 `files/home/.clawroot`
+- **Termux のデータ:** `~/.clawroot`（`CLAWROOT_HOME` で変更）
+- **ライセンス:** MIT。サードパーティ表記は `THIRD_PARTY_NOTICES.md`
+
+## 設計方針
+
+1. **信頼できるコンテナー。** インストール時にマニフェストを記録し、起動時に検証と
+   修復を行えます。
+2. **見える共有ドライブ。** 初回起動で共有ストレージにフォルダーを作り、システムの
+   ファイルマネージャーから開けるようにします。
+3. **エンジンを生かし続ける。** フォアグラウンドサービスでエンジンを動かし、設定画面から
+   バッテリー最適化を無視する権限を要求できます。
+4. **すっきり読みやすい UI。** グラデーション、線、影、動きで作る暖色系のライト／ダーク
+   テーマ。背景ぼかしは使いません。
+
+## クレジット
+
+同梱の `proot`、`loader`、`loader32`、`xz` と共有ライブラリは Termux エコシステム由来です。
+[THIRD_PARTY_NOTICES.md](https://github.com/Cyre-Castorice114/ClawRoot/blob/main/THIRD_PARTY_NOTICES.md) を参照してください。

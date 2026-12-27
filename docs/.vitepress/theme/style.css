@@ -1,0 +1,181 @@
+/* ClawRoot docs — ember on ink, solid surfaces, no blur or glassmorphism. */
+
+:root {
+  --cr-ink: #17202e;
+  --cr-ink-soft: #687387;
+  --cr-paper: #f4f1ea;
+  --cr-surface: #ffffff;
+  --cr-line: #ddd6c8;
+  --cr-ember: #d9631a;
+  --cr-teal: #0c9488;
+  --vp-c-bg: #f4f1ea;
+  --vp-c-bg-alt: #ece8df;
+  --vp-c-bg-soft: #ffffff;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-elv-up: #ffffff;
+  --vp-c-bg-elv-down: #f4f1ea;
+  --vp-c-text-1: #17202e;
+  --vp-c-text-2: #586477;
+  --vp-c-text-3: #7a8698;
+  --vp-c-divider: #ddd6c8;
+  --vp-c-gutter: #ddd6c8;
+  --vp-c-border: #ddd6c8;
+  --vp-c-neutral: #17202e;
+  --vp-c-neutral-inverse: #f4f1ea;
+  --vp-c-brand-1: #c25a16;
+  --vp-c-brand-2: #d9631a;
+  --vp-c-brand-3: #0c9488;
+  --vp-c-brand-soft: rgba(217, 99, 26, 0.12);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #c25a16;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #a84b10;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: #8f3f0d;
+  --vp-button-alt-border: #ddd6c8;
+  --vp-button-alt-text: #17202e;
+  --vp-button-alt-bg: #ffffff;
+  --vp-button-alt-hover-border: #c9c2b3;
+  --vp-button-alt-hover-text: #17202e;
+  --vp-button-alt-hover-bg: #f0ece3;
+  --vp-button-alt-active-border: #c9c2b3;
+  --vp-button-alt-active-text: #17202e;
+  --vp-button-alt-active-bg: #e8e3d9;
+  --vp-code-block-bg: #141b27;
+  --vp-code-block-color: #e9eef8;
+  --vp-code-bg: rgba(23, 32, 46, 0.08);
+  --vp-code-color: #17202e;
+  --vp-code-line-highlight-color: rgba(217, 99, 26, 0.12);
+  --vp-code-copy-code-bg: #1b2433;
+  --vp-code-copy-code-hover-bg: #263145;
+  --vp-code-copy-code-border-color: #2b374c;
+  --vp-custom-block-tip-border: #0c9488;
+  --vp-custom-block-tip-text: #17202e;
+  --vp-custom-block-tip-bg: rgba(12, 148, 136, 0.08);
+  --vp-custom-block-info-border: #c25a16;
+  --vp-custom-block-info-text: #17202e;
+  --vp-custom-block-info-bg: rgba(217, 99, 26, 0.08);
+  --vp-custom-block-warning-border: #a86408;
+  --vp-custom-block-warning-text: #17202e;
+  --vp-custom-block-warning-bg: rgba(168, 100, 8, 0.09);
+  --vp-custom-block-danger-border: #c23348;
+  --vp-custom-block-danger-text: #17202e;
+  --vp-custom-block-danger-bg: rgba(194, 51, 72, 0.08);
+  --vp-custom-block-note-border: #586477;
+  --vp-custom-block-note-bg: rgba(88, 100, 119, 0.08);
+  --vp-home-hero-name-color: #17202e;
+  --vp-home-hero-name-background: none;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+  --vp-font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --vp-layout-max-width: 1440px;
+  --vp-sidebar-width: 280px;
+}
+
+.dark {
+  --cr-ink: #f2f6ff;
+  --cr-ink-soft: #96a3ba;
+  --cr-paper: #0a0d14;
+  --cr-surface: #141b27;
+  --cr-line: #263246;
+  --vp-c-bg: #0a0d14;
+  --vp-c-bg-alt: #0f141e;
+  --vp-c-bg-soft: #141b27;
+  --vp-c-bg-elv: #141b27;
+  --vp-c-bg-elv-up: #1b2433;
+  --vp-c-bg-elv-down: #0f141e;
+  --vp-c-text-1: #f2f6ff;
+  --vp-c-text-2: #b0bccf;
+  --vp-c-text-3: #8290a6;
+  --vp-c-divider: #263246;
+  --vp-c-gutter: #263246;
+  --vp-c-border: #263246;
+  --vp-c-neutral: #f2f6ff;
+  --vp-c-neutral-inverse: #0a0d14;
+  --vp-c-brand-1: #ff9a52;
+  --vp-c-brand-2: #ff8a3d;
+  --vp-c-brand-3: #35d0ba;
+  --vp-c-brand-soft: rgba(255, 138, 61, 0.14);
+  --vp-button-brand-text: #1a1208;
+  --vp-button-brand-bg: #ff8a3d;
+  --vp-button-brand-hover-bg: #ffa45f;
+  --vp-button-brand-active-bg: #e6762e;
+  --vp-button-alt-border: #263246;
+  --vp-button-alt-text: #f2f6ff;
+  --vp-button-alt-bg: #141b27;
+  --vp-button-alt-hover-border: #37465e;
+  --vp-button-alt-hover-text: #ffffff;
+  --vp-button-alt-hover-bg: #1b2433;
+  --vp-button-alt-active-border: #37465e;
+  --vp-button-alt-active-text: #ffffff;
+  --vp-button-alt-active-bg: #222d3f;
+  --vp-code-bg: rgba(255, 255, 255, 0.07);
+  --vp-code-color: #f2f6ff;
+  --vp-code-line-highlight-color: rgba(255, 138, 61, 0.16);
+  --vp-custom-block-tip-text: #f2f6ff;
+  --vp-custom-block-info-text: #f2f6ff;
+  --vp-custom-block-warning-text: #f2f6ff;
+  --vp-custom-block-danger-text: #f2f6ff;
+  --vp-home-hero-name-color: #f2f6ff;
+}
+
+/* Brand mark in the nav bar */
+.cr-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vp-c-text-1);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cr-brand img { border-radius: 7px; }
+.cr-brand em { font-style: normal; color: var(--vp-c-text-3); font-weight: 500; }
+.cr-gh { color: var(--vp-c-text-2); font-size: 12px; text-decoration: none; }
+.cr-reading { color: var(--vp-c-text-3); font-size: 12px; padding: 10px 0 0; }
+
+/* Home hero */
+.VPHero .name { letter-spacing: -0.02em; }
+.VPHero .text {
+  background: linear-gradient(120deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.VPHero .tagline { color: var(--vp-c-text-2); }
+
+/* Feature cards: layered solid cards, no blur */
+.VPFeatures .VPFeature {
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+.dark .VPFeatures .VPFeature { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28); }
+
+/* Docs typography */
+.vp-doc h2 {
+  margin-top: 2.2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.vp-doc table { border-radius: 12px; overflow: hidden; }
+.vp-doc code { border-radius: 6px; }
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+}
+
+/* Customize the home feature cards through plain markdown HTML */
+.cr-card {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-elv);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+}
+.cr-card strong { color: var(--vp-c-brand-1); }

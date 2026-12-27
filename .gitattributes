@@ -1,0 +1,31 @@
+# Everything is text by default so diffs, blame and PRs behave.
+* text=auto eol=lf
+
+# Native binaries shipped in the APK: keep them out of diffs and never
+# let Git mangle their line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.so binary
+*.so.* binary
+*.jks binary
+*.keystore binary
+*.jar binary
+*.apk binary
+*.xz binary
+*.gz binary
+*.zip binary
+app/app/src/main/assets/bin/* binary
+
+# Windows build scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+gradlew text eol=lf
+
+# Generated / vendored files that make reviews noisy.
+docs/package-lock.json -diff linguist-generated
+internal/server/web/vendor/* linguist-vendored
+app/app/src/main/assets/bin/* linguist-vendored
