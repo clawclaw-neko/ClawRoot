@@ -26,8 +26,7 @@ clawroot install alpine
 clawroot login alpine
 ```
 
-The shell prompt starts as `root@localhost`. Install Debian or Arch in the same way.
-Mirrors are chosen based on language and network region; set them explicitly with:
+The shell prompt starts as `root@localhost`. Install Debian or Arch in the same way. Mirrors are chosen based on language and network region; set them explicitly with:
 
 ```bash
 clawroot config set region cn
@@ -37,9 +36,7 @@ clawroot install debian --mirror tuna
 
 ## Android app
 
-Install the release APK on an arm64 device, open ClawRoot and wait for the engine
-pill to turn green. The first launch extracts the bundled runtime and creates the
-shared drive. See [Android app](/guide/app).
+Install the release APK on an arm64 device, open ClawRoot and wait for the engine pill to turn green. The first launch extracts the bundled runtime and creates the shared drive. See [Android app](/guide/app).
 
 ## Where data lives
 

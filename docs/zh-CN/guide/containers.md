@@ -18,8 +18,7 @@
 | `clawroot reset <name>` | 从镜像重新安装 |
 | `clawroot remove <name> [--force]` | 删除容器 |
 
-`copy` 的容器侧路径使用 `name:/path`。默认来宾用户是 `root`，提示符为
-`root@localhost`。
+`copy` 的容器侧路径使用 `name:/path`。默认来宾用户是 `root`，提示符为 `root@localhost`。
 
 ## 共享盘
 
@@ -32,9 +31,7 @@ clawroot drive debian --mode mirror
 clawroot drive eject debian
 ```
 
-`drive_dir` 默认是 `/storage/emulated/0/Download/ClawRoot`。有 root 时可用 `bind`
-挂载 rootfs；无 root 使用 mirror，并在 eject 时回写。Android 11 及以上需要为
-ClawRoot 授予「所有文件访问权限」，共享盘才能写入。
+`drive_dir` 默认是 `/storage/emulated/0/Download/ClawRoot`。有 root 时可用 `bind` 挂载 rootfs；无 root 使用 mirror，并在 eject 时回写。Android 11 及以上需要为 ClawRoot 授予「所有文件访问权限」，共享盘才能写入。
 
 ## 启动文件
 

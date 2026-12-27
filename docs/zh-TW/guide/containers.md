@@ -18,8 +18,7 @@
 | `clawroot reset <name>` | 從映象重新安裝 |
 | `clawroot remove <name> [--force]` | 刪除容器 |
 
-`copy` 的容器側路徑使用 `name:/path`。預設來賓使用者是 `root`，提示符為
-`root@localhost`。
+`copy` 的容器側路徑使用 `name:/path`。預設來賓使用者是 `root`，提示符為 `root@localhost`。
 
 ## 共享盤
 
@@ -32,9 +31,7 @@ clawroot drive debian --mode mirror
 clawroot drive eject debian
 ```
 
-`drive_dir` 預設是 `/storage/emulated/0/Download/ClawRoot`。有 root 時可用 `bind`
-掛載 rootfs；無 root 使用 mirror，並在 eject 時回寫。Android 11 及以上需要為
-ClawRoot 授予「所有檔案訪問許可權」，共享盤才能寫入。
+`drive_dir` 預設是 `/storage/emulated/0/Download/ClawRoot`。有 root 時可用 `bind` 掛載 rootfs；無 root 使用 mirror，並在 eject 時回寫。Android 11 及以上需要為 ClawRoot 授予「所有檔案訪問許可權」，共享盤才能寫入。
 
 ## 啟動檔案
 

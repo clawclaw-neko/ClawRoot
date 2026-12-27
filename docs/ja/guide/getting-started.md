@@ -26,8 +26,7 @@ clawroot install alpine
 clawroot login alpine
 ```
 
-シェルのプロンプトは `root@localhost` で始まります。Debian や Arch も同様です。
-ミラーは言語とネットワーク地域から自動選択され、手動でも指定できます:
+シェルのプロンプトは `root@localhost` で始まります。Debian や Arch も同様です。ミラーは言語とネットワーク地域から自動選択され、手動でも指定できます:
 
 ```bash
 clawroot config set region cn
@@ -37,9 +36,7 @@ clawroot install debian --mirror tuna
 
 ## Android アプリ
 
-arm64 端末にリリースページの APK を入れて ClawRoot を開き、エンジンの表示が緑になるまで
-待ちます。初回起動で同梱ランタイムを展開し、共有ドライブを作成します。
-[Android アプリ](/ja/guide/app) も参照してください。
+arm64 端末にリリースページの APK を入れて ClawRoot を開き、エンジンの表示が緑になるまで待ちます。初回起動で同梱ランタイムを展開し、共有ドライブを作成します。[Android アプリ](/ja/guide/app) も参照してください。
 
 ## データの場所
 

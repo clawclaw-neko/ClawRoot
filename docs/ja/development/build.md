@@ -13,9 +13,7 @@ go build -trimpath -ldflags "-s -w" -o build/clawroot .
 ./build/clawroot version
 ```
 
-`bash scripts/build-all.sh` ですべてのターゲットをクロスビルドできます。Linux/arm64 の
-成果物は Android/arm64 の CLI と共用です。`scripts/build-apk.sh` は先にエンジンの
-アセットを更新し、`app/` で `./gradlew assembleRelease` を実行します。
+`bash scripts/build-all.sh` ですべてのターゲットをクロスビルドできます。Linux/arm64 の成果物は Android/arm64 の CLI と共用です。`scripts/build-apk.sh` は先にエンジンのアセットを更新し、`app/` で `./gradlew assembleRelease` を実行します。
 
 ## Android アプリ
 
@@ -25,9 +23,7 @@ cd app
 # app/app/build/outputs/apk/release/app-release.apk
 ```
 
-リリース署名は環境変数または `app/keystore.properties` から読みます。
-キーストアは絶対にコミットしないでください。未設定時はローカル確認用に
-debug 署名へフォールバックします。
+リリース署名は環境変数または `app/keystore.properties` から読みます。キーストアは絶対にコミットしないでください。未設定時はローカル確認用に debug 署名へフォールバックします。
 
 ## ドキュメント
 
@@ -38,8 +34,7 @@ npm run docs:build
 npm run docs:preview
 ```
 
-VitePress と小さなローカル読み時間プラグイン、独自テーマを使用します。
-ビルド結果は `docs/.vitepress/dist` ディレクトリに出力されます。
+VitePress と小さなローカル読み時間プラグイン、独自テーマを使用します。ビルド結果は `docs/.vitepress/dist` ディレクトリに出力されます。
 
 ## チェック
 

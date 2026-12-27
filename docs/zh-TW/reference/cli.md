@@ -25,9 +25,7 @@
 | `doctor [--json]` | 環境診斷 |
 | `completions bash` | Shell 補全 |
 
-`mt` 仍作為 `drive` 的相容別名保留。Android 應用透過
-`http://127.0.0.1:8760/api/*` 呼叫同一批能力（令牌請求頭
-`X-ClawRoot-Token`）。終端使用 `/ws/terminal?name=...&token=...`。
+`mt` 仍作為 `drive` 的相容別名保留。Android 應用透過 `http://127.0.0.1:8760/api/*` 呼叫同一批能力（令牌請求頭 `X-ClawRoot-Token`）。終端使用 `/ws/terminal?name=...&token=...`。
 
 ## 環境變數
 

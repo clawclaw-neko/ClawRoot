@@ -33,23 +33,16 @@ features:
 
 ## なぜ ClawRoot？
 
-ClawRoot は TClaw PRoot を一から書き直したコンテナー管理ツールです。Go のエンジンが
-導入・ミラー・整合性・PTY セッションを担当し、Android アプリが独自のデザインシステムで
-ネイティブに描画します。
+ClawRoot は TClaw PRoot を一から書き直したコンテナー管理ツールです。Go のエンジンが導入・ミラー・整合性・PTY セッションを担当し、Android アプリが独自のデザインシステムでネイティブに描画します。
 
 <div class="cr-card">
-<strong>root 不要。</strong> PRoot はすべてのディストリビューションを通常の Android アプリ
-プロセスとして動かします。<code>root@localhost</code> はログインシェルのように振る舞い、
-<code>apt</code>、<code>apk</code>、<code>pacman</code> もそのまま利用できます。
+<strong>root 不要。</strong> PRoot はすべてのディストリビューションを通常の Android アプリプロセスとして動かします。<code>root@localhost</code> はログインシェルのように振る舞い、<code>apt</code>、<code>apk</code>、<code>pacman</code> もそのまま利用できます。
 </div>
 
 <div class="cr-card">
-<strong>アプリを開けばドライブができる。</strong> ClawRoot は初回起動時に
-<code>Download/ClawRoot</code> を用意し、コンテナーをミラーします。root なしでも
-任意のファイルマネージャーから Linux のファイルを開けます。
+<strong>アプリを開けばドライブができる。</strong> ClawRoot は初回起動時に <code>Download/ClawRoot</code> を用意し、コンテナーをミラーします。root なしでも任意のファイルマネージャーから Linux のファイルを開けます。
 </div>
 
 ::: tip 新しいバージョンについて
-古い TClaw をアンインストールしてから ClawRoot を導入してください。パッケージ名は
-<code>io.clawroot.app</code>、データは <code>~/.clawroot</code> に移ります。
+古い TClaw をアンインストールしてから ClawRoot を導入してください。パッケージ名は <code>io.clawroot.app</code>、データは <code>~/.clawroot</code> に移ります。
 :::

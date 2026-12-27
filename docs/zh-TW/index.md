@@ -33,20 +33,16 @@ features:
 
 ## 為什麼是 ClawRoot？
 
-ClawRoot 是對 TClaw PRoot 的完整重寫。Go 引擎負責安裝、映象、完整性校驗與 PTY 會話；
-Android 應用提供原生手繪介面和獨立設計系統。
+ClawRoot 是對 TClaw PRoot 的完整重寫。Go 引擎負責安裝、映象、完整性校驗與 PTY 會話；Android 應用提供原生手繪介面和獨立設計系統。
 
 <div class="cr-card">
-<strong>無需 root。</strong> PRoot 讓每個發行版以普通 Android 應用程序執行。
-<code>root@localhost</code> 提示符是一套完整的登入 Shell 體驗，<code>apt</code>、<code>apk</code>、<code>pacman</code> 都能正常使用。
+<strong>無需 root。</strong> PRoot 讓每個發行版以普通 Android 應用程序執行。<code>root@localhost</code> 提示符是一套完整的登入 Shell 體驗，<code>apt</code>、<code>apk</code>、<code>pacman</code> 都能正常使用。
 </div>
 
 <div class="cr-card">
-<strong>開啟應用，就有一個盤。</strong> ClawRoot 首次啟動會在
-<code>Download/ClawRoot</code> 準備共享盤並把容器映象進去，任何檔案管理器都能直接瀏覽容器內的檔案。
+<strong>開啟應用，就有一個盤。</strong> ClawRoot 首次啟動會在 <code>Download/ClawRoot</code> 準備共享盤並把容器映象進去，任何檔案管理器都能直接瀏覽容器內的檔案。
 </div>
 
 ::: tip 新版本須知
-請先解除安裝舊的 TClaw 再安裝 ClawRoot；新包名是 <code>io.clawroot.app</code>，
-資料目錄使用 <code>~/.clawroot</code>。
+請先解除安裝舊的 TClaw 再安裝 ClawRoot；新包名是 <code>io.clawroot.app</code>，資料目錄使用 <code>~/.clawroot</code>。
 :::

@@ -18,8 +18,7 @@
 | `clawroot reset <name>` | Reinstall from scratch |
 | `clawroot remove <name> [--force]` | Delete a container |
 
-Use `name:/path` as the container side of `copy`. By default the guest prompt is
-`root@localhost` and the guest user is `root`.
+Use `name:/path` as the container side of `copy`. By default the guest prompt is `root@localhost` and the guest user is `root`.
 
 ## Shared drive
 
@@ -32,14 +31,11 @@ clawroot drive debian --mode mirror
 clawroot drive eject debian
 ```
 
-`drive_dir` defaults to `/storage/emulated/0/Download/ClawRoot`. With root, `bind`
-mounts the rootfs; without root a mirror is synced back on eject. Android 11+
-requires "All files access" for ClawRoot so the folder stays writable.
+`drive_dir` defaults to `/storage/emulated/0/Download/ClawRoot`. With root, `bind` mounts the rootfs; without root a mirror is synced back on eject. Android 11+ requires "All files access" for ClawRoot so the folder stays writable.
 
 ## Startup file
 
-`/root/.clawroot/startup.sh` runs when a container terminal starts. Edit it from
-the app's toolbox or with:
+`/root/.clawroot/startup.sh` runs when a container terminal starts. Edit it from the app's toolbox or with:
 
 ```bash
 clawroot startup <name> --edit

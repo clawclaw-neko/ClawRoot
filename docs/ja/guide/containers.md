@@ -18,8 +18,7 @@
 | `clawroot reset <name>` | 再インストール |
 | `clawroot remove <name> [--force]` | 削除 |
 
-`copy` のコンテナー側は `name:/path` と書きます。既定のユーザーは `root`、
-プロンプトは `root@localhost` です。
+`copy` のコンテナー側は `name:/path` と書きます。既定のユーザーは `root`、プロンプトは `root@localhost` です。
 
 ## 共有ドライブ
 
@@ -32,14 +31,11 @@ clawroot drive debian --mode mirror
 clawroot drive eject debian
 ```
 
-`drive_dir` の既定値は `/storage/emulated/0/Download/ClawRoot` です。root があれば
-`bind` で rootfs をマウントし、なければ mirror を使い eject 時に書き戻します。
-Android 11 以降では ClawRoot に「すべてのファイルへのアクセス」を許可してください。
+`drive_dir` の既定値は `/storage/emulated/0/Download/ClawRoot` です。root があれば `bind` で rootfs をマウントし、なければ mirror を使い eject 時に書き戻します。Android 11 以降では ClawRoot に「すべてのファイルへのアクセス」を許可してください。
 
 ## 起動スクリプト
 
-`/root/.clawroot/startup.sh` はコンテナーの端末を開くと実行されます。アプリのツールボックス
-または次のコマンドで編集します:
+`/root/.clawroot/startup.sh` はコンテナーの端末を開くと実行されます。アプリのツールボックスまたは次のコマンドで編集します:
 
 ```bash
 clawroot startup <name> --edit

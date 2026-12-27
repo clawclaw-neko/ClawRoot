@@ -26,8 +26,7 @@ clawroot install alpine
 clawroot login alpine
 ```
 
-登入後的提示符是 `root@localhost`。Debian、Arch 等發行版的安裝方式相同。
-映象源會根據語言和網路區域自動排列，也可以手動指定：
+登入後的提示符是 `root@localhost`。Debian、Arch 等發行版的安裝方式相同。映象源會根據語言和網路區域自動排列，也可以手動指定：
 
 ```bash
 clawroot config set region cn
@@ -37,8 +36,7 @@ clawroot install debian --mirror tuna
 
 ## Android 應用
 
-在 arm64 裝置上安裝釋出頁的 APK，開啟 ClawRoot 等待引擎狀態變成綠色。
-首次啟動會釋放內建執行時並建立共享盤。詳見 [安卓應用](/zh-CN/guide/app)。
+在 arm64 裝置上安裝釋出頁的 APK，開啟 ClawRoot 等待引擎狀態變成綠色。首次啟動會釋放內建執行時並建立共享盤。詳見 [安卓應用](/zh-CN/guide/app)。
 
 ## 資料目錄
 

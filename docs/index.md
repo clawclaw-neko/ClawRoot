@@ -33,23 +33,16 @@ features:
 
 ## Why ClawRoot?
 
-ClawRoot is a ground-up rewrite of the TClaw PRoot container manager. The Go engine
-handles installation, mirrors, integrity and PTY sessions; the Android app adds a
-native, hand-drawn interface with its own design system.
+ClawRoot is a ground-up rewrite of the TClaw PRoot container manager. The Go engine handles installation, mirrors, integrity and PTY sessions; the Android app adds a native, hand-drawn interface with its own design system.
 
 <div class="cr-card">
-<strong>No root required.</strong> PRoot runs every distribution as a normal Android app
-process. The <code>root@localhost</code> prompt is a careful illusion that behaves like a
-login shell, with working <code>apt</code>, <code>apk</code>, <code>pacman</code> and friends.
+<strong>No root required.</strong> PRoot runs every distribution as a normal Android app process. The <code>root@localhost</code> prompt is a careful illusion that behaves like a login shell, with working <code>apt</code>, <code>apk</code>, <code>pacman</code> and friends.
 </div>
 
 <div class="cr-card">
-<strong>Open the app, get a drive.</strong> ClawRoot prepares
-<code>Download/ClawRoot</code> on first launch and mirrors containers there, so any file
-manager can open the Linux files without a rooted device.
+<strong>Open the app, get a drive.</strong> ClawRoot prepares <code>Download/ClawRoot</code> on first launch and mirrors containers there, so any file manager can open the Linux files without a rooted device.
 </div>
 
 ::: tip New in this release
-Uninstall the old TClaw build before installing ClawRoot; the package name is
-<code>io.clawroot.app</code> and data lives in <code>~/.clawroot</code>.
+Uninstall the old TClaw build before installing ClawRoot; the package name is <code>io.clawroot.app</code> and data lives in <code>~/.clawroot</code>.
 :::

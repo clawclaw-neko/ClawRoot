@@ -25,10 +25,7 @@
 | `doctor [--json]` | 環境診断 |
 | `completions bash` | シェル補完 |
 
-`mt` は `drive` の非推奨エイリアスとして残っています。Android アプリは
-`http://127.0.0.1:8760/api/*` を同じように呼び出します（トークンは
-`X-ClawRoot-Token` ヘッダー）。端末は
-`/ws/terminal?name=...&token=...` を使います。
+`mt` は `drive` の非推奨エイリアスとして残っています。Android アプリは `http://127.0.0.1:8760/api/*` を同じように呼び出します（トークンは `X-ClawRoot-Token` ヘッダー）。端末は `/ws/terminal?name=...&token=...` を使います。
 
 ## 環境変数
 

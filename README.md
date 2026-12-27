@@ -9,37 +9,28 @@
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、
-完整性、PTY 与共享盘），配套全新的原生 Android 应用。
+在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、完整性、PTY 与共享盘），配套全新的原生 Android 应用。
 
-> 打开应用就能得到一个可见于系统文件管理器的共享盘；默认提示符是
-> `root@localhost`；界面没有毛玻璃，也没有背景模糊。
+> 打开应用就能得到一个可见于系统文件管理器的共享盘；默认提示符是 `root@localhost`；界面没有毛玻璃，也没有背景模糊。
 
 ## 特性
 
-- **18 个发行版**：Alpine、Arch Linux、Debian、Ubuntu、Kali、Fedora、CentOS Stream、
-  AlmaLinux、Rocky Linux、Oracle Linux、openEuler、openSUSE、Devuan、Void Linux、
-  NixOS、OpenWrt、ALT、BusyBox。
-- **共享盘**：首次启动自动创建 `Download/ClawRoot`，可在 Android 系统文件管理器里打开；
-  `auto_drive` 默认开启，会同步全部容器。
-- **国内镜像优先**：自动探测并按速度排序 tuna → nju → bfsu → iscas → huawei → tencent，
-  海外回落到 `images.linuxcontainers.org`。
+- **18 个发行版**：Alpine、Arch Linux、Debian、Ubuntu、Kali、Fedora、CentOS Stream、AlmaLinux、Rocky Linux、Oracle Linux、openEuler、openSUSE、Devuan、Void Linux、NixOS、OpenWrt、ALT、BusyBox。
+- **共享盘**：首次启动自动创建 `Download/ClawRoot`，可在 Android 系统文件管理器里打开；`auto_drive` 默认开启，会同步全部容器。
+- **国内镜像优先**：自动探测并按速度排序 tuna → nju → bfsu → iscas → huawei → tencent，海外回落到 `images.linuxcontainers.org`。
 - **快速解压**：优先使用系统/内置的 `xz`，缺失时回退纯 Go 解码器。
 - **软件源同步**：容器内 apt / apk / pacman / dnf / zypper / xbps / opkg / nix 源自动换成国内镜像。
 - **完整性体系**：安装时生成文件清单，`check` 校验，`repair` 从缓存修复，`complete` 补全缺失文件。
 - **生命周期管理**：备份、恢复、复制、重命名、重置、进程查看与清理。
 - **原生终端**：WebSocket PTY + 自制终端模拟器，软键盘快捷键栏。
-- **全新界面**：分层实色卡片、暖橙与青绿点缀、完整的浅色/深色/跟随系统主题，
-  全部使用渐变、描边、层次与动效，不使用 blur / 毛玻璃。
+- **全新界面**：分层实色卡片、暖橙与青绿点缀、完整的浅色/深色/跟随系统主题，全部使用渐变、描边、层次与动效，不使用 blur / 毛玻璃。
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
-- **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、
-  时区、主机名、清理空间、中文环境、备份，全部保留。
+- **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用
 
-从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载
-`ClawRoot-1.0.0-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
+从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载 `ClawRoot-1.0.0-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
 
 ### 权限说明
 
@@ -49,8 +40,7 @@
 | 通知 | 前台引擎服务的常驻通知 |
 | 忽略电池优化 | 避免系统清理后台，保持容器终端与引擎存活 |
 
-Android 11+ 需要在 **设置 → 共享盘 → 授权** 中打开「所有文件访问权限」；
-Android 10 及以下只需普通存储权限。
+Android 11+ 需要在 **设置 → 共享盘 → 授权** 中打开「所有文件访问权限」；Android 10 及以下只需普通存储权限。
 
 ### 共享盘与后台保活
 
@@ -114,9 +104,7 @@ clawroot install debian --mirror tuna
 | `serve [--port N] [--token T]` | 启动本地 API 与网页界面 |
 | `doctor` | 环境自检 |
 
-完整的多语言文档在 [文档站](https://cyrene-castorice114.github.io/ClawRoot/)
-（English / 简体中文 / 繁體中文 / 日本語）；本地构建见
-[docs/development/build.md](docs/development/build.md)。
+完整的多语言文档在 [文档站](https://cyrene-castorice114.github.io/ClawRoot/)（English / 简体中文 / 繁體中文 / 日本語）；本地构建见 [docs/development/build.md](docs/development/build.md)。
 
 ## Android 构建
 
@@ -125,13 +113,11 @@ cd app
 ./gradlew :app:assembleRelease
 ```
 
-产物：`app/app/build/outputs/apk/release/app-release.apk`。脚本
-`./scripts/build-apk.sh` 会先重新生成内置引擎资源，再构建 APK。
+产物：`app/app/build/outputs/apk/release/app-release.apk`。脚本 `./scripts/build-apk.sh` 会先重新生成内置引擎资源，再构建 APK。
 
 ### Release 签名
 
-仓库**不包含**任何签名密钥或密码。`app/app/build.gradle.kts` 从环境变量或未纳入版本控制的
-`app/keystore.properties` 读取签名信息：
+仓库**不包含**任何签名密钥或密码。`app/app/build.gradle.kts` 从环境变量或未纳入版本控制的 `app/keystore.properties` 读取签名信息：
 
 ```properties
 storeFile=clawroot.jks
@@ -140,9 +126,7 @@ keyAlias=clawroot
 keyPassword=...
 ```
 
-对应环境变量：`CLAWROOT_STORE_FILE`、`CLAWROOT_STORE_PASSWORD`、
-`CLAWROOT_KEY_ALIAS`、`CLAWROOT_KEY_PASSWORD`。没有配置时 `assembleRelease` 会回退到
-debug 密钥（仍可安装，但请勿用于正式发布）。
+对应环境变量：`CLAWROOT_STORE_FILE`、`CLAWROOT_STORE_PASSWORD`、`CLAWROOT_KEY_ALIAS`、`CLAWROOT_KEY_PASSWORD`。没有配置时 `assembleRelease` 会回退到 debug 密钥（仍可安装，但请勿用于正式发布）。
 
 ## 构建与测试
 
@@ -187,30 +171,28 @@ clawroot config set drive_mode auto
 clawroot config set auto_drive true
 ```
 
-常用键：`region`、`providers`、`integrity_check`、`integrity_deep`、`auto_repair`、
-`keep_cache`、`download_retries`、`download_timeout`、`expose_sdcard`、`default_shell`、
-`default_user`、`drive_dir`、`drive_mode`、`auto_drive`、`theme`、`app_port`、`app_token`。
-`mt` 命令作为 `drive` 的兼容别名保留。
+常用键：`region`、`providers`、`integrity_check`、`integrity_deep`、`auto_repair`、`keep_cache`、`download_retries`、`download_timeout`、`expose_sdcard`、`default_shell`、`default_user`、`drive_dir`、`drive_mode`、`auto_drive`、`theme`、`app_port`、`app_token`。`mt` 命令作为 `drive` 的兼容别名保留。
 
 ## 本地 API
 
-`serve` 只监听 `127.0.0.1`。除 `/api/ping` 外，所有 `/api/*` 路由都要求
-`X-ClawRoot-Token` 请求头或 `?token=`，令牌使用常量时间比较。文件浏览接口会解析符号链接并
-拒绝逃出 rootfs 的路径，且只预览普通文件。共享盘接口为 `GET/POST /api/drive`。
+`serve` 只监听 `127.0.0.1`。除 `/api/ping` 外，所有 `/api/*` 路由都要求 `X-ClawRoot-Token` 请求头或 `?token=`，令牌使用常量时间比较。文件浏览接口会解析符号链接并拒绝逃出 rootfs 的路径，且只预览普通文件。共享盘接口为 `GET/POST /api/drive`。
 
 ## 常见问题
 
 **为什么提示没有存储权限？**
+
 Android 11+ 请在「设置 → 共享盘 → 授权」开启所有文件访问权限，然后回到应用点「同步全部」。
 
 **为什么提示符不是 root@localhost？**
-新安装的容器会自动写入该提示符；升级前创建的旧容器不会自动改写，可在工具箱里修改 root
-用户名或重新创建容器。
+
+新安装的容器会自动写入该提示符；升级前创建的旧容器不会自动改写，可在工具箱里修改 root 用户名或重新创建容器。
 
 **没有 root 能用吗？**
+
 可以。PRoot 通过 `-0` 模拟 root，共享盘使用 mirror 模式，eject 时自动回写。
 
 **为什么安装后旧应用还在？**
+
 ClawRoot 使用新包名 `io.clawroot.app`，与旧版 TClaw 并存；卸载旧版即可。
 
 ## 仓库结构
@@ -236,5 +218,4 @@ go build ./...
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。内置的 `proot` 来自 Termux，遵循 GPL-2.0；
-`libtalloc` 为 LGPL-3.0；其余第三方组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+MIT，见 [LICENSE](LICENSE)。内置的 `proot` 来自 Termux，遵循 GPL-2.0；`libtalloc` 为 LGPL-3.0；其余第三方组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

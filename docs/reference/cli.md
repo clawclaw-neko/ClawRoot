@@ -25,9 +25,7 @@ Run `clawroot <command> --help` or `clawroot help` for the built-in summary.
 | `doctor [--json]` | Environment diagnostics |
 | `completions bash` | Shell completion |
 
-`mt` remains as a deprecated alias for `drive`. The Android app also exposes the
-same operations through `http://127.0.0.1:8760/api/*` (token header
-`X-ClawRoot-Token`). The terminal uses `/ws/terminal?name=...&token=...`.
+`mt` remains as a deprecated alias for `drive`. The Android app also exposes the same operations through `http://127.0.0.1:8760/api/*` (token header `X-ClawRoot-Token`). The terminal uses `/ws/terminal?name=...&token=...`.
 
 ## Environment
 
