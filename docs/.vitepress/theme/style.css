@@ -123,18 +123,6 @@
   --vp-home-hero-name-color: #f2f6ff;
 }
 
-/* Brand mark in the nav bar */
-.cr-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--vp-c-text-1);
-  font-weight: 700;
-  text-decoration: none;
-}
-.cr-brand img { border-radius: 7px; }
-.cr-brand em { font-style: normal; color: var(--vp-c-text-3); font-weight: 500; }
-.cr-gh { color: var(--vp-c-text-2); font-size: 12px; text-decoration: none; }
 .cr-reading { color: var(--vp-c-text-3); font-size: 12px; padding: 10px 0 0; }
 
 /* Home hero */

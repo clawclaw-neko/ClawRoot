@@ -39,7 +39,7 @@ npm run docs:preview
 ```
 
 VitePress と小さなローカル読み時間プラグイン、独自テーマを使用します。
-ビルド結果は `docs/.vitepress/dist` に出力されます。
+ビルド結果は `docs/.vitepress/dist` ディレクトリに出力されます。
 
 ## チェック
 

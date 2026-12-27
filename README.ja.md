@@ -40,7 +40,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 ## Android アプリ
 
 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) から
-`app-release.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを
+`ClawRoot-1.0.0-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを
 展開し、共有ドライブを準備します。
 
 ### 権限

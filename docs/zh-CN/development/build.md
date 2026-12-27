@@ -38,7 +38,7 @@ npm run docs:preview
 ```
 
 站点使用 VitePress，带一个本地的阅读时间插件和一套自定义主题。
-构建产物输出到 `docs/.vitepress/dist`。
+构建产物会生成到 `docs/.vitepress/dist` 目录。
 
 ## 检查
 

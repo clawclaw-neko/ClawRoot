@@ -1,7 +1,7 @@
 # Android アプリ
 
 ClawRoot の Android 版はネイティブ Java アプリで、CLI と同じ Go エンジンを使います。
-GitHub Releases から `app-release.apk`（arm64）を取得してインストールします。
+GitHub Releases から `ClawRoot-1.0.0-arm64.apk`（arm64）を取得してインストールします。
 
 ## 機能
 

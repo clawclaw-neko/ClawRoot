@@ -39,7 +39,7 @@ npm run docs:preview
 ```
 
 The site uses VitePress with a small local reading-time plugin and a custom theme.
-The production build is written to `docs/.vitepress/dist`.
+The production build is generated into the `docs/.vitepress/dist` directory.
 
 ## Checks
 

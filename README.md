@@ -39,7 +39,7 @@
 ## 安卓应用
 
 从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载
-`app-release.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
+`ClawRoot-1.0.0-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
 
 ### 权限说明
 

@@ -1,7 +1,7 @@
 # Android app
 
 ClawRoot for Android is a native Java application that drives the same Go engine as
-the CLI. Install `app-release.apk` from the GitHub releases page (arm64).
+the CLI. Install `ClawRoot-1.0.0-arm64.apk` from the GitHub releases page (arm64).
 
 ## What you get
 

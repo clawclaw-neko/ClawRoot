@@ -43,7 +43,7 @@ Android app.
 
 ## Android app
 
-Download `app-release.apk` (arm64) from
+Download `ClawRoot-1.0.0-arm64.apk` (arm64) from
 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases). The first launch extracts
 the bundled runtime and prepares the shared drive.
 
