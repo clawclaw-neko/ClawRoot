@@ -2,8 +2,8 @@
 
 **简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://cyrene-castorice114.github.io/ClawRoot/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://clawclaw-neko.github.io/ClawRoot/)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/clawclaw-neko/ClawRoot)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-1f883d?style=flat-square)](LICENSE)
 
@@ -31,7 +31,7 @@
 
 ## 安卓应用
 
-从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载 `ClawRoot-1.0.0-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
+从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.0-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
 
 ### 权限说明
 
@@ -53,7 +53,7 @@ Android 11+ 需要在 **设置 → 共享盘 → 授权** 中打开「所有文�
 
 ```bash
 pkg install proot xz
-git clone https://github.com/Cyre-Castorice114/ClawRoot.git
+git clone https://github.com/clawclaw-neko/ClawRoot.git
 cd ClawRoot
 ./install.sh
 clawroot doctor
@@ -67,11 +67,11 @@ pkg install golang proot xz
 ./build/clawroot version
 ```
 
-## Windows（MSYS2，无需 WSL）
+## Windows（MSYS2）
 
 Windows 版使用 MSYS2 作为原生 POSIX 运行时，不依赖 WSL，也不是 proot：
 
-1. 从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载 `ClawRoot-1.0.0-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.0-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
+1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.0-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.0-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
 2. 安装程序默认使用 `%LOCALAPPDATA%\Programs\ClawRoot`，会创建开始菜单快捷方式、加入用户 PATH，并在「应用和功能」中注册卸载项。
 3. 首次启动后在「安装」页选择 **MSYS2** 安装；「容器」页支持终端、文件浏览、检查、修复和删除；工具箱提供镜像切换、常用命令、Xorg + XFCE + TigerVNC 桌面、建用户、改 root 名、时区、清理和中文字体。
 4. VNC 桌面启动后连接 `127.0.0.1:5901`；`clawroot.exe` 可直接在 cmd / PowerShell 中使用，与 GUI 共用同一个引擎。
@@ -116,7 +116,7 @@ clawroot install debian --mirror tuna
 | `serve [--port N] [--token T]` | 启动本地 API 与网页界面 |
 | `doctor` | 环境自检 |
 
-完整的多语言文档在 [文档站](https://cyrene-castorice114.github.io/ClawRoot/)（English / 简体中文 / 繁體中文 / 日本語）；本地构建见 [docs/development/build.md](docs/development/build.md)。
+完整的多语言文档在 [文档站](https://clawclaw-neko.github.io/ClawRoot/)（English / 简体中文 / 繁體中文 / 日本語）；本地构建见 [docs/development/build.md](docs/development/build.md)。
 
 ## Android 构建
 
@@ -202,10 +202,6 @@ Android 11+ 请在「设置 → 共享盘 → 授权」开启所有文件访问�
 **没有 root 能用吗？**
 
 可以。PRoot 通过 `-0` 模拟 root，共享盘使用 mirror 模式，eject 时自动回写。
-
-**为什么安装后旧应用还在？**
-
-ClawRoot 使用新包名 `io.clawroot.app`，与旧版 TClaw 并存；卸载旧版即可。
 
 ## 仓库结构
 
