@@ -2,8 +2,8 @@
 
 [简体中文](README.md) | [English](README.en.md) | **日本語**
 
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://cyrene-castorice114.github.io/ClawRoot/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://clawclaw-neko.github.io/ClawRoot/)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/clawclaw-neko/ClawRoot)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-1f883d?style=flat-square)](LICENSE)
 
@@ -11,7 +11,7 @@
 
 Android と Termux 向けの proot コンテナー管理アプリです。Go のエンジン（インストール・ミラー・整合性・PTY・共有ドライブ）と、新しく書き直したネイティブ Android アプリで構成されています。Windows 版は MSYS2 ランタイムとネイティブ GUI を追加します。
 
-> アプリを開くと、システムのファイルマネージャーから見える共有ドライブが作成されます。既定のプロンプトは `root@localhost`。UI にぼかしやガラス効果はありません。
+> アプリを開くと、システムのファイルマネージャーから見える共有ドライブが作成されます。既定のプロンプトは `root@localhost`.
 
 ## 特長
 
@@ -31,7 +31,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 
 ## Android アプリ
 
-[Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) から `ClawRoot-1.0.0-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
+[Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
 
 ### 権限
 
@@ -53,7 +53,7 @@ Android 11 以降では **設定 → 共有ドライブ → 許可** から「�
 
 ```bash
 pkg install proot xz
-git clone https://github.com/Cyre-Castorice114/ClawRoot.git
+git clone https://github.com/clawclaw-neko/ClawRoot.git
 cd ClawRoot
 ./install.sh
 clawroot doctor
@@ -71,7 +71,7 @@ pkg install golang proot xz
 
 Windows 版は WSL を使わず、MSYS2 をネイティブの POSIX 実行環境として使います。PRoot も使いません：
 
-1. [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を起動します。
+1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を起動します。
 2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` に展開し、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
 3. 初回起動後に「インストール」ページで **MSYS2** を選択してインストールします。「コンテナー」ページでは端末、ファイル閲覧、検証、修復、削除ができ、ツールボックスにはミラー切替、定番コマンド、Xorg + XFCE + TigerVNC デスクトップ、ユーザー作成、root 名変更、タイムゾーン、掃除、CJK フォントがあります。
 4. VNC デスクトップには `127.0.0.1:5901` で接続します。`clawroot.exe` は cmd / PowerShell 用の CLI で、GUI と同じエンジンを使います。
@@ -113,7 +113,7 @@ clawroot install debian --mirror tuna
 | `serve [--port N] [--token T]` | ローカル API と Web UI |
 | `doctor` | 環境診断 |
 
-多言語の完全なドキュメントは [ドキュメントサイト](https://cyrene-castorice114.github.io/ClawRoot/) にあります（English / 简体中文 / 繁體中文 / 日本語）。
+多言語の完全なドキュメントは [ドキュメントサイト](https://clawclaw-neko.github.io/ClawRoot/) にあります（English / 简体中文 / 繁體中文 / 日本語）。
 
 ## Android のビルド
 
@@ -194,10 +194,6 @@ Android 11 以降は設定 → 共有ドライブ → 許可で「すべての�
 **root なしで動くか**
 
 はい。PRoot は `-0` で動作し、共有ドライブは mirror 方式で eject 時に書き戻します。
-
-**古いアプリが残っている**
-
-ClawRoot は新しいパッケージ `io.clawroot.app` を使います。必要なければ旧 TClaw をアンインストールしてください。
 
 ## リポジトリー構成
 
