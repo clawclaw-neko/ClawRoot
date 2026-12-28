@@ -17,6 +17,7 @@ const pages = [
   { key: 'containers', link: 'containers' },
   { key: 'integrity', link: 'integrity' },
   { key: 'app', link: 'app' },
+  { key: 'windows', link: 'windows' },
 ]
 
 const labels = {
@@ -24,7 +25,7 @@ const labels = {
     label: 'English', lang: 'en', guide: 'Guide', intro: 'Introduction',
     install: 'Installation', about: 'About', reference: 'Reference',
     development: 'Development',
-    pages: ['Getting started', 'Mirrors', 'Containers', 'Integrity', 'Android app'],
+    pages: ['Getting started', 'Mirrors', 'Containers', 'Integrity', 'Android app', 'Windows'],
     cli: 'CLI reference', config: 'Configuration', build: 'Build from source',
     outline: 'On this page', prev: 'Previous page', next: 'Next page',
     notFound: 'Page not found', returnToHome: 'Return to home',
@@ -40,7 +41,7 @@ const labels = {
   'zh-CN': {
     label: '简体中文', lang: 'zh-CN', guide: '指南', intro: '介绍',
     install: '开始使用', about: '关于', reference: '参考', development: '开发',
-    pages: ['快速开始', '镜像源', '容器管理', '完整性', '安卓应用'],
+    pages: ['快速开始', '镜像源', '容器管理', '完整性', '安卓应用', 'Windows'],
     cli: '命令行参考', config: '配置项', build: '从源码构建',
     outline: '本页目录', prev: '上一页', next: '下一页',
     notFound: '页面不存在', returnToHome: '返回首页',
@@ -56,7 +57,7 @@ const labels = {
   'zh-TW': {
     label: '繁體中文', lang: 'zh-TW', guide: '指南', intro: '介紹',
     install: '開始使用', about: '關於', reference: '參考', development: '開發',
-    pages: ['快速開始', '鏡像來源', '容器管理', '完整性', '安卓應用'],
+    pages: ['快速開始', '鏡像來源', '容器管理', '完整性', '安卓應用', 'Windows'],
     cli: '命令列參考', config: '設定項目', build: '從原始碼建置',
     outline: '本頁目錄', prev: '上一頁', next: '下一頁',
     notFound: '找不到頁面', returnToHome: '回到首頁',
@@ -72,7 +73,7 @@ const labels = {
   ja: {
     label: '日本語', lang: 'ja', guide: 'ガイド', intro: '紹介',
     install: 'はじめに', about: '概要', reference: 'リファレンス', development: '開発',
-    pages: ['はじめに', 'ミラー', 'コンテナ', '整合性', 'Android アプリ'],
+    pages: ['はじめに', 'ミラー', 'コンテナ', '整合性', 'Android アプリ', 'Windows'],
     cli: 'CLI リファレンス', config: '設定', build: 'ソースからビルド',
     outline: 'このページ', prev: '前のページ', next: '次のページ',
     notFound: 'ページが見つかりません', returnToHome: 'ホームに戻る',

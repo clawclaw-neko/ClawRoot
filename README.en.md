@@ -3,13 +3,13 @@
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://cyrene-castorice114.github.io/ClawRoot/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-1f883d?style=flat-square)](LICENSE)
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-A proot container manager for Android and Termux, rewritten around a Go engine (images, mirrors, integrity, PTY and a shared drive) and a brand-new native Android app.
+A proot container manager for Android and Termux, rewritten around a Go engine (images, mirrors, integrity, PTY and a shared drive) and a brand-new native Android app; the Windows build adds an MSYS2 runtime and a native GUI.
 
 > Open the app and you get a shared drive visible in the system file manager; the default prompt is `root@localhost`; the UI contains no blur and no glass.
 
@@ -26,6 +26,7 @@ A proot container manager for Android and Termux, rewritten around a Go engine (
 - **Fresh UI**: layered solid cards, warm ember and teal accents, light/dark/system themes, built from gradients, strokes, elevation and motion — no blur or glassmorphism.
 - **Keep-alive**: the settings page shows the battery-optimisation state and requests the ignore-battery-optimisation permission so the engine is not killed.
 - **Toolbox**: sudo user, root rename, common tools, mirrors, XFCE + VNC desktop, timezone, hostname, cleanup, locale and backup — all kept.
+- **Windows desktop build**: a native Win32 GUI plus setup installer, using MSYS2 as the POSIX runtime — no WSL and no proot.
 - **New icon**: an adaptive vector icon with a claw mark and a terminal prompt over an ember-to-ink gradient.
 
 ## Android app
@@ -65,6 +66,17 @@ pkg install golang proot xz
 ./build.sh
 ./build/clawroot version
 ```
+
+## Windows (MSYS2, no WSL)
+
+The Windows build uses MSYS2 as its native POSIX runtime; it does not require WSL and does not use proot:
+
+1. Download `ClawRoot-1.0.0-<arch>-setup.exe` from [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.0-windows-<arch>.zip` and run `clawroot-gui.exe`.
+2. The installer defaults to `%LOCALAPPDATA%\Programs\ClawRoot`, creates a Start Menu shortcut, adds the directory to the user PATH and registers an uninstall entry in Apps & Features.
+3. On first launch install **MSYS2** from the Install page. The Containers page opens terminals, browses files, checks, repairs and removes containers; the toolbox handles mirrors, common tools, Xorg + XFCE + TigerVNC, users, root rename, timezone, cleanup and CJK fonts.
+4. Connect to the VNC desktop at `127.0.0.1:5901`. `clawroot.exe` is the console CLI for cmd/PowerShell and shares the same engine as the GUI.
+
+> Unsigned setup programs can trigger SmartScreen; choose "More info → Run anyway", or use the ZIP build. The GUI and setup use the Windows GUI subsystem and embed the Common Controls 6 manifest and the ClawRoot icon.
 
 ## Quick start
 
@@ -143,7 +155,7 @@ cd docs && npm install && npm run docs:build
 
 ## Data directory
 
-`~/.clawroot` by default; override with `CLAWROOT_HOME`:
+`~/.clawroot` by default; override with `CLAWROOT_HOME` (on Windows this is `%USERPROFILE%\.clawroot`):
 
 ```text
 ~/.clawroot

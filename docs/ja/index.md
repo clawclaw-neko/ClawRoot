@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: Android アプリを入手
       link: /ja/guide/app
+    - theme: alt
+      text: Windows 版
+      link: /ja/guide/windows
 
 features:
   - title: 18 ディストリビューション

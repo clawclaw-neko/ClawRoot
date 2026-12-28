@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: 下载安卓应用
       link: /zh-CN/guide/app
+    - theme: alt
+      text: Windows 版
+      link: /zh-CN/guide/windows
 
 features:
   - title: 18 个发行版

@@ -3,15 +3,15 @@
 **简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://cyrene-castorice114.github.io/ClawRoot/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-1f883d?style=flat-square)](LICENSE)
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、完整性、PTY 与共享盘），配套全新的原生 Android 应用。
+在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、完整性、PTY 与共享盘），配套全新的原生 Android 应用；Windows 版提供 MSYS2 运行时与原生 GUI。
 
-> 打开应用就能得到一个可见于系统文件管理器的共享盘；默认提示符是 `root@localhost`。
+> 打开应用就能得到一个可见于系统文件管理器的共享盘；默认提示符是 `root@localhost`；界面没有毛玻璃，也没有背景模糊。
 
 ## 特性
 
@@ -26,6 +26,7 @@
 - **全新界面**：分层实色卡片、暖橙与青绿点缀、完整的浅色/深色/跟随系统主题，全部使用渐变、描边、层次与动效，不使用 blur / 毛玻璃。
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
 - **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
+- **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序，使用 MSYS2 作为 POSIX 运行时，不依赖 WSL，也不是 proot。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用
@@ -65,6 +66,17 @@ pkg install golang proot xz
 ./build.sh
 ./build/clawroot version
 ```
+
+## Windows（MSYS2，无需 WSL）
+
+Windows 版使用 MSYS2 作为原生 POSIX 运行时，不依赖 WSL，也不是 proot：
+
+1. 从 [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) 下载 `ClawRoot-1.0.0-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.0-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
+2. 安装程序默认使用 `%LOCALAPPDATA%\Programs\ClawRoot`，会创建开始菜单快捷方式、加入用户 PATH，并在「应用和功能」中注册卸载项。
+3. 首次启动后在「安装」页选择 **MSYS2** 安装；「容器」页支持终端、文件浏览、检查、修复和删除；工具箱提供镜像切换、常用命令、Xorg + XFCE + TigerVNC 桌面、建用户、改 root 名、时区、清理和中文字体。
+4. VNC 桌面启动后连接 `127.0.0.1:5901`；`clawroot.exe` 可直接在 cmd / PowerShell 中使用，与 GUI 共用同一个引擎。
+
+> 未签名的 setup 可能被 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可，或者直接使用 ZIP 版。GUI 和 setup 使用 Windows GUI 子系统，并内嵌 Common Controls 6 manifest 与 ClawRoot 图标。
 
 ## 快速开始
 
@@ -146,7 +158,7 @@ cd docs && npm install && npm run docs:build
 
 ## 数据目录
 
-默认 `~/.clawroot`，可用 `CLAWROOT_HOME` 覆盖：
+默认 `~/.clawroot`，可用 `CLAWROOT_HOME` 覆盖；Windows 下为 `%USERPROFILE%\.clawroot`。
 
 ```text
 ~/.clawroot

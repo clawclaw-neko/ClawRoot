@@ -15,6 +15,9 @@ hero:
     - theme: alt
       text: Download for Android
       link: /guide/app
+    - theme: alt
+      text: Windows
+      link: /guide/windows
 
 features:
   - title: 18 distributions

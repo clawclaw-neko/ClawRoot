@@ -3,13 +3,13 @@
 [简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-F0783D?style=flat-square&logo=github)](https://cyrene-castorice114.github.io/ClawRoot/)
-[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
+[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Termux%20%7C%20Windows-35D0BA?style=flat-square)](https://github.com/Cyre-Castorice114/ClawRoot)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](go.mod)
 [![License](https://img.shields.io/badge/license-MIT-1f883d?style=flat-square)](LICENSE)
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-Android と Termux 向けの proot コンテナー管理アプリです。Go のエンジン（インストール・ミラー・整合性・PTY・共有ドライブ）と、新しく書き直したネイティブ Android アプリで構成されています。
+Android と Termux 向けの proot コンテナー管理アプリです。Go のエンジン（インストール・ミラー・整合性・PTY・共有ドライブ）と、新しく書き直したネイティブ Android アプリで構成されています。Windows 版は MSYS2 ランタイムとネイティブ GUI を追加します。
 
 > アプリを開くと、システムのファイルマネージャーから見える共有ドライブが作成されます。既定のプロンプトは `root@localhost`。UI にぼかしやガラス効果はありません。
 
@@ -26,6 +26,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **新しい UI** — レイヤー状の実色カード、暖色アクセント、ライト／ダーク／システム追従テーマ。グラデーション・線・影・動きで構成し、ぼかしとガラスは使いません。
 - **バックグラウンド維持** — 設定画面でバッテリー最適化の状態を確認し、無視権限を要求できます。
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
+- **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。WSL も proot も使わず、MSYS2 を POSIX 実行環境として使います。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ
@@ -65,6 +66,17 @@ pkg install golang proot xz
 ./build.sh
 ./build/clawroot version
 ```
+
+## Windows（MSYS2、WSL 不要）
+
+Windows 版は WSL を使わず、MSYS2 をネイティブの POSIX 実行環境として使います。PRoot も使いません：
+
+1. [Releases](https://github.com/Cyre-Castorice114/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を起動します。
+2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` に展開し、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
+3. 初回起動後に「インストール」ページで **MSYS2** を選択してインストールします。「コンテナー」ページでは端末、ファイル閲覧、検証、修復、削除ができ、ツールボックスにはミラー切替、定番コマンド、Xorg + XFCE + TigerVNC デスクトップ、ユーザー作成、root 名変更、タイムゾーン、掃除、CJK フォントがあります。
+4. VNC デスクトップには `127.0.0.1:5901` で接続します。`clawroot.exe` は cmd / PowerShell 用の CLI で、GUI と同じエンジンを使います。
+
+> 署名のない setup は SmartScreen に止められる場合があります。「詳細情報 → このまま実行」を選ぶか ZIP 版を使ってください。GUI と setup は Windows GUI サブシステムと Common Controls 6 マニフェスト、ClawRoot アイコンを内蔵しています。
 
 ## はじめに
 
@@ -140,7 +152,7 @@ cd docs && npm install && npm run docs:build
 
 ## データと設定
 
-データは既定で `~/.clawroot`（`CLAWROOT_HOME` で変更可能）です:
+データは既定で `~/.clawroot`（`CLAWROOT_HOME` で変更可能、Windows では `%USERPROFILE%\.clawroot`）です:
 
 ```text
 ~/.clawroot

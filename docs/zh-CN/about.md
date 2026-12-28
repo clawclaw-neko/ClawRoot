@@ -1,11 +1,12 @@
 # 关于 ClawRoot
 
-ClawRoot 是面向 Android 和 Termux 的 proot 容器管理器。引擎使用 Go 编写，通过一个小型 CLI 和带令牌保护的本地 HTTP API 提供能力；Android 应用是纯原生 View 应用——没有 WebView，没有模糊，也没有毛玻璃。
+ClawRoot 是面向 Android、Termux 和 Windows 的容器管理器。引擎使用 Go 编写，通过一个小型 CLI 和带令牌保护的本地 HTTP API 提供能力；Android 应用是纯原生 View 应用——没有 WebView，没有模糊，也没有毛玻璃。Windows 版是使用 MSYS2 作为 POSIX 运行时的原生 Win32 GUI。
 
 - **包名：** `io.clawroot.app`
 - **引擎二进制：** `clawroot`
 - **Android 数据：** 应用私有目录 `files/home/.clawroot`
 - **Termux 数据：** `~/.clawroot`（可用 `CLAWROOT_HOME` 覆盖）
+- **Windows 数据：** `%USERPROFILE%\.clawroot`（可用 `CLAWROOT_HOME` 覆盖）
 - **许可证：** MIT，第三方组件声明见 `THIRD_PARTY_NOTICES.md`
 
 ## 设计目标
