@@ -51,7 +51,7 @@ for arch in $WIN_TARGETS; do
   say "engine windows/$arch"
   CGO_ENABLED=0 GOOS=windows GOARCH="$arch" go build -trimpath -ldflags "$LDFLAGS" -o "$dir/clawroot.exe" .
   say "gui windows/$arch"
-  CGO_ENABLED=0 GOOS=windows GOARCH="$arch" go build -trimpath -ldflags "$LDFLAGS" -o "$dir/clawroot-gui.exe" ./cmd/clawroot-gui
+  CGO_ENABLED=0 GOOS=windows GOARCH="$arch" go build -trimpath -ldflags "$LDFLAGS -H=windowsgui" -o "$dir/clawroot-gui.exe" ./cmd/clawroot-gui
   cp README.md LICENSE THIRD_PARTY_NOTICES.md "$dir/" 2>/dev/null || true
 
   say "bundle windows/$arch"
@@ -59,7 +59,7 @@ for arch in $WIN_TARGETS; do
 
   say "installer windows/$arch"
   cp "$BUILD/clawroot-$arch.zip" cmd/clawroot-installer/payload.zip
-  CGO_ENABLED=0 GOOS=windows GOARCH="$arch" go build -tags installer -trimpath -ldflags "$LDFLAGS" \
+  CGO_ENABLED=0 GOOS=windows GOARCH="$arch" go build -tags installer -trimpath -ldflags "$LDFLAGS -H=windowsgui" \
     -o "$OUT/ClawRoot-$VERSION-$arch-setup.exe" ./cmd/clawroot-installer
   rm -f cmd/clawroot-installer/payload.zip
 

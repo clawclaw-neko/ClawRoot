@@ -9,6 +9,7 @@
 *.gif binary
 *.webp binary
 *.ico binary
+*.syso binary
 *.so binary
 *.so.* binary
 *.jks binary

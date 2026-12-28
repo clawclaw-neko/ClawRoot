@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 	"syscall"
+	"time"
 
 	"github.com/lxn/walk"
 	. "github.com/lxn/walk/declarative"
@@ -24,10 +25,17 @@ var payload []byte
 
 const appName = "ClawRoot"
 
+var smokeMode bool
+
 func main() {
-	if len(os.Args) > 1 && os.Args[1] == "--uninstall" {
-		uninstall()
-		return
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "--uninstall":
+			uninstall()
+			return
+		case "--smoke":
+			smokeMode = true
+		}
 	}
 	runInstaller()
 }
@@ -73,8 +81,20 @@ func runInstaller() {
 		},
 	}
 	if err := win.Create(); err != nil {
+		if smokeMode {
+			fmt.Fprintf(os.Stderr, "ClawRoot setup smoke test failed: %v\n", err)
+			os.Exit(1)
+		}
 		walk.MsgBox(nil, appName, err.Error(), walk.MsgBoxIconError)
 		return
+	}
+	if ic, iconErr := walk.NewIconFromResourceId(2); iconErr == nil {
+		_ = mw.SetIcon(ic)
+	}
+	if smokeMode {
+		time.AfterFunc(1500*time.Millisecond, func() {
+			mw.Synchronize(func() { mw.Close() })
+		})
 	}
 	mw.Run()
 }

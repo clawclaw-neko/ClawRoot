@@ -90,22 +90,10 @@ func drawGlyph(img *image.RGBA, ch string, ink color.RGBA) {
 }
 
 func newAppIcon() *walk.Icon {
-	img := image.NewRGBA(image.Rect(0, 0, 32, 32))
-	for y := 0; y < 32; y++ {
-		for x := 0; x < 32; x++ {
-			t := float64(x+y) / 64
-			img.Set(x, y, color.RGBA{
-				R: uint8(0x3b + (0x22-0x3b)*t),
-				G: uint8(0x82 + (0xd3-0x82)*t),
-				B: uint8(0xf6 + (0xee-0xf6)*t),
-				A: 0xff,
-			})
-		}
+	// rsrc embeds the application manifest as resource id 1 and the icon
+	// group as id 2 (see scripts/gen-windows-resources.sh).
+	if ic, err := walk.NewIconFromResourceId(2); err == nil {
+		return ic
 	}
-	drawGlyph(img, "T", color.RGBA{0xff, 0xff, 0xff, 0xff})
-	ic, err := walk.NewIconFromImageForDPI(img, 96)
-	if err != nil {
-		return walk.IconApplication()
-	}
-	return ic
+	return walk.IconApplication()
 }

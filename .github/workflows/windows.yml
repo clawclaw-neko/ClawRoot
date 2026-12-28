@@ -1,0 +1,86 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cmd/clawroot-gui/**"
+      - "cmd/clawroot-installer/**"
+      - "internal/desktop/**"
+      - "resources/windows/**"
+      - "scripts/build-all.sh"
+      - "go.mod"
+      - "go.sum"
+      - ".github/workflows/windows.yml"
+  pull_request:
+    paths:
+      - "cmd/clawroot-gui/**"
+      - "cmd/clawroot-installer/**"
+      - "internal/desktop/**"
+      - "resources/windows/**"
+      - "scripts/build-all.sh"
+      - "go.mod"
+      - "go.sum"
+      - ".github/workflows/windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Windows GUI and setup smoke test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.26"
+          cache: true
+
+      - name: Build Windows binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Remove-Item -Recurse -Force build\win -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force build\win | Out-Null
+
+          $env:CGO_ENABLED = "0"
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+
+          go build -trimpath -ldflags "-s -w" -o build\win\clawroot.exe .
+          if ($LASTEXITCODE -ne 0) { throw "engine build failed" }
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o build\win\clawroot-gui.exe .\cmd\clawroot-gui
+          if ($LASTEXITCODE -ne 0) { throw "GUI build failed" }
+
+          Copy-Item README.md,LICENSE,THIRD_PARTY_NOTICES.md build\win\
+          Compress-Archive -Path build\win\* -DestinationPath cmd\clawroot-installer\payload.zip -Force
+          go build -tags installer -trimpath -ldflags "-s -w -H=windowsgui" -o build\ClawRoot-setup.exe .\cmd\clawroot-installer
+          if ($LASTEXITCODE -ne 0) { throw "setup build failed" }
+
+      - name: Smoke test engine CLI
+        shell: pwsh
+        run: |
+          & .\build\win\clawroot.exe version
+          if ($LASTEXITCODE -ne 0) { throw "CLI smoke test failed" }
+          & .\build\win\clawroot.exe distros | Select-Object -First 8
+
+      - name: Smoke test GUI and setup window creation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tests = @(
+            @{ Name = "gui"; Path = "build\win\clawroot-gui.exe"; Args = "--smoke" },
+            @{ Name = "setup"; Path = "build\ClawRoot-setup.exe"; Args = "--smoke" }
+          )
+          foreach ($t in $tests) {
+            $stdout = Join-Path $env:RUNNER_TEMP ("clawroot-" + $t.Name + ".out.txt")
+            $stderr = Join-Path $env:RUNNER_TEMP ("clawroot-" + $t.Name + ".err.txt")
+            $p = Start-Process -FilePath $t.Path -ArgumentList $t.Args -PassThru -Wait -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+            if (Test-Path $stdout) { Get-Content $stdout }
+            if (Test-Path $stderr) { Get-Content $stderr }
+            if ($p.ExitCode -ne 0) { throw ($t.Name + " smoke test failed with exit code " + $p.ExitCode) }
+            Write-Host ($t.Name + " smoke test passed")
+          }

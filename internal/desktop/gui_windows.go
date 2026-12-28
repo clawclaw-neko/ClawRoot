@@ -326,7 +326,15 @@ func (m *mw) openTerminal(name string) {
 		walk.MsgBox(m, appTitle, err.Error(), walk.MsgBoxIconError)
 		return
 	}
-	cmd := exec.Command(exe, "--cli", "login", name)
+	// The GUI is a Windows-subsystem binary, so delegate terminal sessions to
+	// the console subsystem engine shipped next to it. This also means the GUI
+	// can stay console-less when launched from Explorer.
+	engine := filepath.Join(filepath.Dir(exe), "clawroot.exe")
+	if info, statErr := os.Stat(engine); statErr != nil || info.IsDir() {
+		walk.MsgBox(m, appTitle, "找不到同目录下的 clawroot.exe，请重新安装 ClawRoot。", walk.MsgBoxIconError)
+		return
+	}
+	cmd := exec.Command(engine, "login", name)
 	cmd.Env = append(os.Environ(), "CLAWROOT_HOME="+util.HomeDir(), "CLAWROOT_LANG=zh-CN")
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x00000010} // CREATE_NEW_CONSOLE
 	if err := cmd.Start(); err != nil {
