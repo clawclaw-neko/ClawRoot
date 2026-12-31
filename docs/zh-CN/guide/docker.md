@@ -26,6 +26,8 @@ ssh -L 2375:localhost:2375 user@host
 docker -H tcp://127.0.0.1:2375 ps
 ```
 
+如果要在手机上本地运行 Docker，Android 应用的 Docker 页还提供 [Podroid](https://github.com/ExTV/Podroid) 入口。Podroid 是一个独立的 GPLv2 应用，使用 QEMU/UML 运行 Alpine 虚拟机，并预装 Docker、Podman 和 LXC。ClawRoot 不内置 Podroid 或其虚拟机镜像。
+
 ```bash
 clawroot docker status
 clawroot docker guide

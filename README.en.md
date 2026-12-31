@@ -27,7 +27,7 @@ A proot container manager for Android and Termux, rewritten around a Go engine (
 - **Keep-alive**: the settings page shows the battery-optimisation state and requests the ignore-battery-optimisation permission so the engine is not killed.
 - **Toolbox**: sudo user, root rename, common tools, mirrors, XFCE + VNC desktop, timezone, hostname, cleanup, locale and backup — all kept.
 - **Windows desktop build**: a native Win32 GUI plus setup installer; MSYS2 runs natively without WSL, while other Linux distributions run through WSL.
-- **Docker environment**: the Android app provides Docker CLI / remote-host guidance; the Linux build installs host Docker Engine; the Windows build offers WSL Docker Engine and Docker Desktop entries.
+- **Docker environment**: the Android app provides Docker CLI / remote-host guidance and a Podroid local-VM entry; the Linux build installs host Docker Engine; the Windows build offers WSL Docker Engine and Docker Desktop entries.
 - **New icon**: an adaptive vector icon with a claw mark and a terminal prompt over an ember-to-ink gradient.
 
 ## Android app

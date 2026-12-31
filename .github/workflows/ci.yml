@@ -36,6 +36,9 @@ jobs:
       - name: Build
         run: go build -trimpath -ldflags "-s -w" -o build/clawroot .
 
+      - name: Build Android engine
+        run: GOOS=android GOARCH=arm64 CGO_ENABLED=0 go build ./...
+
       - name: Test
         run: go test ./...
 

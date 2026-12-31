@@ -26,6 +26,8 @@ ssh -L 2375:localhost:2375 user@host
 docker -H tcp://127.0.0.1:2375 ps
 ```
 
+For local Docker on the phone, the Android app's Docker tab also links to [Podroid](https://github.com/ExTV/Podroid). Podroid is a separate GPLv2 app that runs a QEMU/UML Alpine VM with Docker, Podman and LXC preinstalled. ClawRoot does not bundle Podroid or its VM image.
+
 ```bash
 clawroot docker status
 clawroot docker guide

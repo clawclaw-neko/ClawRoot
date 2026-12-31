@@ -27,7 +27,7 @@
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
 - **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
 - **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序；MSYS2 无需 WSL 即可运行，其他 Linux 发行版通过 WSL 安装。
-- **Docker 环境**：Android 端提供 Docker CLI / 远程主机指引；Linux 端可安装宿主 Docker Engine；Windows 端支持 WSL Docker Engine 与 Docker Desktop 安装入口。
+- **Docker 环境**：Android 端提供 Docker CLI / 远程主机指引与 Podroid 本地 VM 入口；Linux 端可安装宿主 Docker Engine；Windows 端支持 WSL Docker Engine 与 Docker Desktop 安装入口。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用

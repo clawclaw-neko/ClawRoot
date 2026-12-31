@@ -4,6 +4,7 @@ import (
 	"os"
 
 	"clawroot/internal/cli"
+	_ "clawroot/internal/netfix"
 )
 
 func main() {

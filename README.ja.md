@@ -27,7 +27,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **バックグラウンド維持** — 設定画面でバッテリー最適化の状態を確認し、無視権限を要求できます。
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
 - **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。MSYS2 は WSL なしでネイティブ実行でき、他の Linux ディストリビューションは WSL で実行します。
-- **Docker 環境** — Android 版は Docker CLI / リモートホストの手順を提供し、Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
+- **Docker 環境** — Android 版は Docker CLI / リモートホストの手順と Podroid のローカル VM 入口を提供し、Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ

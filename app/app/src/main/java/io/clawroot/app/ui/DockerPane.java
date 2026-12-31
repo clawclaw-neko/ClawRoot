@@ -19,8 +19,8 @@ import io.clawroot.app.MainActivity;
  *
  * <p>Ordinary Android/Termux apps cannot run a Docker daemon, so this pane
  * gives the user honest constraints plus the Docker CLI / remote-host path.
- * The guide comes from the engine so the text stays in sync with the CLI and
- * the web UI.</p>
+ * It also offers the local-VM route through Podroid (a separate QEMU/UML
+ * Alpine VM app). The engine supplies the remote guide.</p>
  */
 public final class DockerPane {
 
@@ -89,6 +89,7 @@ public final class DockerPane {
         card.addView(retry, retryParams);
         content.addView(card);
         content.addView(Ui.spacer(host, 12));
+        renderPodroidCard();
         renderGuideCard(fallbackGuide());
         renderDocButton();
     }
@@ -97,7 +98,7 @@ public final class DockerPane {
         content.removeAllViews();
         content.addView(Ui.text(host, "Docker 环境", 22, Ui.INK, true));
         content.addView(Ui.spacer(host, 4));
-        content.addView(Ui.text(host, "Android 端只提供 Docker CLI 与远程主机指引。", 12, Ui.MUTED, false));
+        content.addView(Ui.text(host, "Android 端可通过远程 Docker 使用，也可参考 Podroid 的虚拟机方案运行本地 Docker。", 12, Ui.MUTED, false));
         content.addView(Ui.spacer(host, 14));
 
         String message = status == null ? "" : status.optString("message", "");
@@ -122,7 +123,61 @@ public final class DockerPane {
                 "Linux 版可在 Docker 页安装宿主 Docker Engine。", 12, Ui.MUTED, false));
         content.addView(footer);
         content.addView(Ui.spacer(host, 12));
+        renderPodroidCard();
         renderDocButton();
+    }
+
+    private void renderPodroidCard() {
+        LinearLayout card = Ui.card(host);
+        card.addView(Ui.text(host, "本地 Docker（Podroid 方案）", 14, Ui.INK, true));
+        card.addView(Ui.spacer(host, 6));
+        card.addView(Ui.text(host, "Android 本地 Docker 需要独立的 Linux 虚拟机。Podroid 是另一个开源应用（GPLv2），" +
+                "使用免 root 的 QEMU/UML 后端运行 Alpine VM，并预装 Docker、Podman 和 LXC。", 12, Ui.MUTED, false));
+        final TextView button = Ui.button(host, podroidInstalled() ? "打开 Podroid" : "获取 Podroid（GitHub）", false);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openPodroidOrDownload();
+            }
+        });
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = Ui.dp(host, 10);
+        card.addView(button, params);
+        content.addView(card);
+        content.addView(Ui.spacer(host, 12));
+    }
+
+    private boolean podroidInstalled() {
+        try {
+            if (host.getPackageManager().getLaunchIntentForPackage("com.excp.podroid") != null) {
+                return true;
+            }
+            return host.getPackageManager().getLaunchIntentForPackage("com.excp.podroid.debug") != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void openPodroidOrDownload() {
+        try {
+            Intent launch = host.getPackageManager().getLaunchIntentForPackage("com.excp.podroid");
+            if (launch == null) {
+                launch = host.getPackageManager().getLaunchIntentForPackage("com.excp.podroid.debug");
+            }
+            if (launch != null) {
+                host.startActivity(launch);
+                return;
+            }
+        } catch (Exception ignored) {
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("https://github.com/ExTV/Podroid/releases/latest"));
+            host.startActivity(intent);
+        } catch (Exception e) {
+            Ui.toast(host, "无法打开 Podroid 下载页：" + e.getMessage());
+        }
     }
 
     private void renderGuideCard(JSONArray guide) {
