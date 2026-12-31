@@ -11,13 +11,13 @@ hero:
   actions:
     - theme: brand
       text: 快速開始
-      link: /zh-CN/guide/getting-started
+      link: /zh-TW/guide/getting-started
     - theme: alt
       text: 下載安卓應用
-      link: /zh-CN/guide/app
+      link: /zh-TW/guide/app
     - theme: alt
       text: Windows 版
-      link: /zh-CN/guide/windows
+      link: /zh-TW/guide/windows
 
 features:
   - title: 18 個發行版

@@ -9,7 +9,7 @@
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-A proot container manager for Android and Termux, rewritten around a Go engine (images, mirrors, integrity, PTY and a shared drive) and a brand-new native Android app; the Windows build adds an MSYS2 runtime and a native GUI.
+A proot container manager for Android and Termux, rewritten around a Go engine (images, mirrors, integrity, PTY and a shared drive) and a brand-new native Android app; the Windows build adds an MSYS2 runtime, WSL-backed Linux distributions and a native GUI.
 
 > Open the app and you get a shared drive visible in the system file manager; the default prompt is `root@localhost`.
 
@@ -26,7 +26,7 @@ A proot container manager for Android and Termux, rewritten around a Go engine (
 - **Fresh UI**: layered solid cards, warm ember and teal accents, light/dark/system themes, built from gradients, strokes, elevation and motion — no blur or glassmorphism.
 - **Keep-alive**: the settings page shows the battery-optimisation state and requests the ignore-battery-optimisation permission so the engine is not killed.
 - **Toolbox**: sudo user, root rename, common tools, mirrors, XFCE + VNC desktop, timezone, hostname, cleanup, locale and backup — all kept.
-- **Windows desktop build**: a native Win32 GUI plus setup installer, using MSYS2 as the POSIX runtime — no WSL and no proot.
+- **Windows desktop build**: a native Win32 GUI plus setup installer; MSYS2 runs natively without WSL, while other Linux distributions run through WSL.
 - **New icon**: an adaptive vector icon with a claw mark and a terminal prompt over an ember-to-ink gradient.
 
 ## Android app
@@ -67,16 +67,17 @@ pkg install golang proot xz
 ./build/clawroot version
 ```
 
-## Windows (MSYS2, no WSL)
+## Windows (MSYS2 + WSL)
 
-The Windows build uses MSYS2 as its native POSIX runtime; it does not require WSL and does not use proot:
+The Windows build has two runtimes: **MSYS2** runs natively as a POSIX environment (no WSL, no proot), while **WSL** imports Debian, Ubuntu, Alpine, Arch, Fedora and the other distributions. To use a non-MSYS2 distribution, run `wsl --install` in an elevated PowerShell and reboot first (Windows 10 2004+ / Windows 11; WSL 2 recommended).
 
 1. Download `ClawRoot-1.0.0-<arch>-setup.exe` from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.0-windows-<arch>.zip` and run `clawroot-gui.exe`.
-2. The installer defaults to `%LOCALAPPDATA%\Programs\ClawRoot`, creates a Start Menu shortcut, adds the directory to the user PATH and registers an uninstall entry in Apps & Features.
-3. On first launch install **MSYS2** from the Install page. The Containers page opens terminals, browses files, checks, repairs and removes containers; the toolbox handles mirrors, common tools, Xorg + XFCE + TigerVNC, users, root rename, timezone, cleanup and CJK fonts.
-4. Connect to the VNC desktop at `127.0.0.1:5901`. `clawroot.exe` is the console CLI for cmd/PowerShell and shares the same engine as the GUI.
+2. The installer uses `%LOCALAPPDATA%\Programs\ClawRoot` by default, creates a Start Menu shortcut, adds the directory to the user PATH and registers an uninstall entry in Apps & Features.
+3. On first launch choose **MSYS2** for the native runtime, or choose Debian, Ubuntu, Alpine, Arch, Fedora, etc.; ClawRoot downloads the LXC image and imports it with `wsl --import` as a WSL distribution named `ClawRoot-<container>`.
+4. The Containers page opens terminals, browses files and removes containers; WSL containers are accessible through `\\wsl$\<distro>\`. The toolbox detects apt / apk / pacman / dnf / zypper / xbps and provides common commands, sudo users, root rename, timezone, cleanup, fonts and the desktop VNC setup.
+5. Connect to the VNC desktop at `127.0.0.1:5901`. `clawroot.exe` is the console CLI for cmd/PowerShell and shares the same engine as the GUI.
 
-> Unsigned setup programs can trigger SmartScreen; choose "More info → Run anyway", or use the ZIP build. The GUI and setup use the Windows GUI subsystem and embed the Common Controls 6 manifest and the ClawRoot icon.
+WSL containers do not yet support integrity check/repair or backup. Unsigned setup programs can trigger SmartScreen; choose "More info → Run anyway", or use the ZIP build. The GUI and setup use the Windows GUI subsystem and embed the Common Controls 6 manifest and the ClawRoot icon.
 
 ## Quick start
 
@@ -199,6 +200,10 @@ New containers get it automatically; containers created by an older build keep t
 **Can it run without root?**
 
 Yes. PRoot runs under `-0`, and the shared drive uses mirror mode with a write-back on eject.
+
+**Why do I still have the old app?**
+
+ClawRoot uses the new package `io.clawroot.app`; uninstall the old TClaw build if you no longer need it.
 
 ## Layout
 

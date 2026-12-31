@@ -212,7 +212,7 @@ func registerUninstall(dir string) {
 	defer k.Close()
 	_ = k.SetStringValue("DisplayName", appName)
 	_ = k.SetStringValue("DisplayVersion", "1.0.0")
-	_ = k.SetStringValue("Publisher", "Cyrene-Castorice114")
+	_ = k.SetStringValue("Publisher", "clawclaw-neko")
 	_ = k.SetStringValue("InstallLocation", dir)
 	_ = k.SetStringValue("UninstallString", fmt.Sprintf(`powershell -NoProfile -ExecutionPolicy Bypass -File "%s"`, filepath.Join(dir, "uninstall.ps1")))
 	_ = k.SetStringValue("DisplayIcon", filepath.Join(dir, "clawroot-gui.exe"))

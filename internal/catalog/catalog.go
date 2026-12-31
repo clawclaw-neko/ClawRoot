@@ -66,20 +66,30 @@ func Load() (*Catalog, error) {
 			err = e
 			return
 		}
-		// MSYS2 only runs natively on Windows; the LXC distributions only run
-		// through proot on Linux/Android.
+		// On Windows MSYS2 is the only distribution that runs natively; the
+		// other distributions are installed through WSL. On Android/Termux all
+		// of them run through proot, while MSYS2 itself is Windows-only.
 		filtered := c.Distros[:0]
 		for _, d := range c.Distros {
-			isWindows := d.ID == "msys2"
-			if runtime.GOOS == "windows" {
-				if isWindows {
-					filtered = append(filtered, d)
-				}
-			} else if !isWindows {
+			isMSYS2 := d.ID == "msys2"
+			if runtime.GOOS == "windows" || !isMSYS2 {
 				filtered = append(filtered, d)
 			}
 		}
 		c.Distros = filtered
+		if runtime.GOOS == "windows" {
+			// Keep MSYS2 as the first/default choice: it is the only runtime
+			// that works without installing WSL first.
+			sort.SliceStable(c.Distros, func(i, j int) bool {
+				if c.Distros[i].ID == "msys2" {
+					return c.Distros[j].ID != "msys2"
+				}
+				if c.Distros[j].ID == "msys2" {
+					return false
+				}
+				return false
+			})
+		}
 		c.byID = make(map[string]*Distro, len(c.Distros))
 		for i := range c.Distros {
 			c.byID[c.Distros[i].ID] = &c.Distros[i]
@@ -94,9 +104,6 @@ func Load() (*Catalog, error) {
 }
 
 func Arch() string {
-	if runtime.GOOS == "windows" {
-		return "x86_64"
-	}
 	return lxcArch()
 }
 

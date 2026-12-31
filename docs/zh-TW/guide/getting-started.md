@@ -4,7 +4,7 @@
 
 ```bash
 pkg install proot xz
-git clone https://github.com/Cyre-Castorice114/ClawRoot.git
+git clone https://github.com/clawclaw-neko/ClawRoot.git
 cd ClawRoot
 ./install.sh
 clawroot doctor
@@ -36,7 +36,7 @@ clawroot install debian --mirror tuna
 
 ## Android 應用
 
-在 arm64 裝置上安裝釋出頁的 APK，開啟 ClawRoot 等待引擎狀態變成綠色。首次啟動會釋放內建執行時並建立共享盤。詳見 [安卓應用](/zh-CN/guide/app)。
+在 arm64 裝置上安裝釋出頁的 APK，開啟 ClawRoot 等待引擎狀態變成綠色。首次啟動會釋放內建執行時並建立共享盤。詳見 [安卓應用](/zh-TW/guide/app)。
 
 ## 資料目錄
 

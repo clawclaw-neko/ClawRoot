@@ -1,6 +1,6 @@
 # About ClawRoot
 
-ClawRoot is a container manager for Android, Termux and Windows. The engine is written in Go and exposed through a small CLI and a token-protected local HTTP API. The Android app is a native view application — no WebView, no blur, no glassmorphism. The Windows build is a native Win32 GUI using MSYS2 as its POSIX runtime.
+ClawRoot is a container manager for Android, Termux and Windows. The engine is written in Go and exposed through a small CLI and a token-protected local HTTP API. The Android app is a native view application — no WebView, no blur, no glassmorphism. The Windows build is a native Win32 GUI: MSYS2 runs natively, while other Linux distributions are imported into WSL.
 
 - **Package:** `io.clawroot.app`
 - **Engine binary:** `clawroot`
@@ -18,4 +18,4 @@ ClawRoot is a container manager for Android, Termux and Windows. The engine is w
 
 ## Credits
 
-The bundled `proot`, `loader`, `loader32`, `xz` and shared libraries come from the Termux ecosystem; see [THIRD_PARTY_NOTICES.md](https://github.com/Cyre-Castorice114/ClawRoot/blob/main/THIRD_PARTY_NOTICES.md).
+The bundled `proot`, `loader`, `loader32`, `xz` and shared libraries come from the Termux ecosystem; see [THIRD_PARTY_NOTICES.md](https://github.com/clawclaw-neko/ClawRoot/blob/main/THIRD_PARTY_NOTICES.md).

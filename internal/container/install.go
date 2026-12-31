@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -80,10 +81,11 @@ func SplitSpec(spec string) (string, string) {
 }
 
 type regionEnv struct {
-	cfg    config.Config
-	region string
-	cat    *catalog.Catalog
-	distro *catalog.Distro
+	cfg          config.Config
+	region       string
+	cat          *catalog.Catalog
+	distro       *catalog.Distro
+	preferredIDs []string
 }
 
 func resolveRegion(region string, providers []string) (*regionEnv, error) {
@@ -103,11 +105,11 @@ func resolveRegion(region string, providers []string) (*regionEnv, error) {
 	}
 	list := append([]string{}, providers...)
 	list = append(list, cfg.Providers...)
-	return &regionEnv{cfg: cfg, region: region, cat: cat}, nil
+	return &regionEnv{cfg: cfg, region: region, cat: cat, preferredIDs: list}, nil
 }
 
 func (r *regionEnv) providers() []catalog.Provider {
-	return r.cat.ProvidersFor(r.region, r.cfg.Providers)
+	return r.cat.ProvidersFor(r.region, r.preferredIDs)
 }
 
 func ResolveImage(spec, release, region string, providers []string, mirrorID string, maxDates int, logf func(string, ...any)) (*catalog.Distro, *mirror.Image, string, error) {
@@ -206,6 +208,11 @@ func Install(opts InstallOptions) (*Container, error) {
 		// The translation is the whole message; using it as a format string would
 		// let a stray '%' in any locale corrupt the output.
 		return nil, fmt.Errorf("%s: %w", i18n.T("install.failed"), err)
+	}
+	// Non-MSYS2 distributions run inside WSL on Windows. The MSYS2 image keeps
+	// using the native Windows runtime below.
+	if runtime.GOOS == "windows" && d.ID != "msys2" {
+		return installWSL(name, d, img, tarPath, sum, cfg, opts)
 	}
 	if opts.Stage != nil {
 		opts.Stage("extract", 0, 0)

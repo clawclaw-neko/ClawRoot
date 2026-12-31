@@ -9,7 +9,7 @@
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-Android と Termux 向けの proot コンテナー管理アプリです。Go のエンジン（インストール・ミラー・整合性・PTY・共有ドライブ）と、新しく書き直したネイティブ Android アプリで構成されています。Windows 版は MSYS2 ランタイムとネイティブ GUI を追加します。
+Android と Termux 向けの proot コンテナー管理アプリです。Go のエンジン（インストール・ミラー・整合性・PTY・共有ドライブ）と、新しく書き直したネイティブ Android アプリで構成されています。Windows 版は MSYS2 ネイティブランタイムとネイティブ GUI を提供し、WSL 経由で Debian、Ubuntu、Alpine などの他のディストリビューションも実行できます。
 
 > アプリを開くと、システムのファイルマネージャーから見える共有ドライブが作成されます。既定のプロンプトは `root@localhost`.
 
@@ -26,7 +26,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **新しい UI** — レイヤー状の実色カード、暖色アクセント、ライト／ダーク／システム追従テーマ。グラデーション・線・影・動きで構成し、ぼかしとガラスは使いません。
 - **バックグラウンド維持** — 設定画面でバッテリー最適化の状態を確認し、無視権限を要求できます。
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
-- **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。WSL も proot も使わず、MSYS2 を POSIX 実行環境として使います。
+- **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。MSYS2 は WSL なしでネイティブ実行でき、他の Linux ディストリビューションは WSL で実行します。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ
@@ -67,16 +67,17 @@ pkg install golang proot xz
 ./build/clawroot version
 ```
 
-## Windows（MSYS2、WSL 不要）
+## Windows（MSYS2 + WSL）
 
-Windows 版は WSL を使わず、MSYS2 をネイティブの POSIX 実行環境として使います。PRoot も使いません：
+Windows 版には 2 つの実行環境があります。**MSYS2** は WSL も PRoot も使わずネイティブに動作し、**WSL** は Debian、Ubuntu、Alpine、Arch、Fedora などのディストリビューションをインポートします。MSYS2 以外を使う場合は、管理者 PowerShell で `wsl --install` を実行して Windows を再起動してください（Windows 10 2004 以降 / Windows 11、WSL 2 推奨）。
 
-1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を起動します。
-2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` に展開し、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
-3. 初回起動後に「インストール」ページで **MSYS2** を選択してインストールします。「コンテナー」ページでは端末、ファイル閲覧、検証、修復、削除ができ、ツールボックスにはミラー切替、定番コマンド、Xorg + XFCE + TigerVNC デスクトップ、ユーザー作成、root 名変更、タイムゾーン、掃除、CJK フォントがあります。
-4. VNC デスクトップには `127.0.0.1:5901` で接続します。`clawroot.exe` は cmd / PowerShell 用の CLI で、GUI と同じエンジンを使います。
+1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
+2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` を使い、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
+3. 初回起動後、「インストール」ページで **MSYS2** を選ぶとネイティブに導入できます。Debian、Ubuntu、Alpine、Arch、Fedora などを選ぶと、ClawRoot が LXC イメージをダウンロードして `wsl --import` で `ClawRoot-<コンテナー>` という WSL ディストリビューションとしてインポートします。
+4. 「コンテナー」ページでは端末を開く、ファイルを閲覧する、削除するといった操作ができます。WSL コンテナーのファイルは `\\wsl$\<ディストリビューション>\` で参照されます。ツールボックスは apt / apk / pacman / dnf / zypper / xbps を検出し、定番コマンド、sudo ユーザー、root 名変更、タイムゾーン、掃除、フォント、デスクトップ VNC などを提供します。
+5. VNC デスクトップには `127.0.0.1:5901` で接続します。`clawroot.exe` は cmd / PowerShell 用の CLI で、GUI と同じエンジンを使います。
 
-> 署名のない setup は SmartScreen に止められる場合があります。「詳細情報 → このまま実行」を選ぶか ZIP 版を使ってください。GUI と setup は Windows GUI サブシステムと Common Controls 6 マニフェスト、ClawRoot アイコンを内蔵しています。
+WSL コンテナーは現時点で整合性チェック／修復とバックアップに対応していません。署名のない setup は SmartScreen に止められる場合があります。「詳細情報 → このまま実行」を選ぶか ZIP 版を使ってください。GUI と setup は Windows GUI サブシステムと Common Controls 6 マニフェスト、ClawRoot アイコンを内蔵しています。
 
 ## はじめに
 
@@ -194,6 +195,10 @@ Android 11 以降は設定 → 共有ドライブ → 許可で「すべての�
 **root なしで動くか**
 
 はい。PRoot は `-0` で動作し、共有ドライブは mirror 方式で eject 時に書き戻します。
+
+**古いアプリが残っている**
+
+ClawRoot は新しいパッケージ `io.clawroot.app` を使います。必要なければ旧 TClaw をアンインストールしてください。
 
 ## リポジトリー構成
 

@@ -113,6 +113,11 @@ var messages = map[string]entry{
 		es: "al contenedor %s le falta el cargador dinámico %s; ejecuta: clawroot repair %s", de: "im Container %s fehlt der dynamische Lader %s; bitte ausführen: clawroot repair %s",
 		fr: "le conteneur %s n'a pas le chargeur dynamique %s ; lancez : clawroot repair %s", pt: "o contêiner %s não tem o carregador dinâmico %s; execute: clawroot repair %s",
 	},
+	"install.wsl_importing": {
+		en: "importing %s into WSL", zhCN: "正在把 %s 导入 WSL", zhTW: "正在把 %s 匯入 WSL", ja: "%s を WSL にインポート中",
+		ko: "%s 을(를) WSL로 가져오는 중", ru: "импорт %s в WSL", es: "importando %s en WSL",
+		de: "%s wird in WSL importiert", fr: "importation de %s dans WSL", pt: "importando %s para o WSL",
+	},
 	"install.patching": {
 		en: "configuring container", zhCN: "正在配置容器", zhTW: "正在配置容器", ja: "コンテナを設定中",
 		ko: "컨테이너 구성 중", ru: "настройка контейнера", es: "configurando contenedor",

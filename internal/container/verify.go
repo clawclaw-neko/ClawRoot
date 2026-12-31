@@ -48,6 +48,9 @@ var critical = map[string][]string{
 }
 
 func (c *Container) Check(opts CheckOptions) (*CheckResult, error) {
+	if c.IsWSL() {
+		return nil, fmt.Errorf("integrity checks are not supported for this WSL container")
+	}
 	res := &CheckResult{Name: c.Name}
 	res.HasMeta = util.Exists(MetaPath(c.Name))
 	res.HasTarball = c.HasTarball()
@@ -136,6 +139,9 @@ type RepairOptions struct {
 }
 
 func (c *Container) Repair(opts RepairOptions) (int, error) {
+	if c.IsWSL() {
+		return 0, fmt.Errorf("repair is not supported for WSL containers")
+	}
 	if !c.HasTarball() {
 		return 0, fmt.Errorf("cached tarball missing for %s", c.Name)
 	}
@@ -170,6 +176,9 @@ func (c *Container) Repair(opts RepairOptions) (int, error) {
 }
 
 func (c *Container) Complete(downloadMissing bool, logf func(string, ...any)) (int, error) {
+	if c.IsWSL() {
+		return 0, fmt.Errorf("complete is not supported for WSL containers")
+	}
 	if logf == nil {
 		logf = func(string, ...any) {}
 	}

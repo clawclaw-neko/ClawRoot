@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { readingTimeFor } from './plugins/readingTime'
 
 // GitHub Pages serves project sites under /<repo>/. DOCS_BASE overrides the base.
-const repoSlug = process.env.GITHUB_REPOSITORY || 'Cyrene-Castorice114/ClawRoot'
+const repoSlug = process.env.GITHUB_REPOSITORY || 'clawclaw-neko/ClawRoot'
 const repoName = repoSlug.split('/')[1] || 'ClawRoot'
 const siteBase = process.env.DOCS_BASE || (process.env.GITHUB_ACTIONS ? `/${repoName}/` : '/')
 const siteUrl = process.env.DOCS_SITE || `https://${repoSlug.split('/')[0].toLowerCase()}.github.io/${repoName}/`
@@ -147,7 +147,7 @@ const themeFor = (key) => {
       ],
       outline: { level: [2, 3], label: l.outline },
       editLink: {
-        pattern: 'https://github.com/Cyre-Castorice114/ClawRoot/edit/main/docs/:path',
+        pattern: 'https://github.com/clawclaw-neko/ClawRoot/edit/main/docs/:path',
         text: l.edit,
       },
       docFooter: { prev: l.prev, next: l.next },
@@ -236,7 +236,7 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/logo.svg',
-    socialLinks: [{ icon: 'github', link: 'https://github.com/Cyre-Castorice114/ClawRoot' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/clawclaw-neko/ClawRoot' }],
     search: {
       provider: 'local',
       options: {

@@ -6,7 +6,7 @@ on:
     paths:
       - "cmd/clawroot-gui/**"
       - "cmd/clawroot-installer/**"
-      - "internal/desktop/**"
+      - "internal/**"
       - "resources/windows/**"
       - "scripts/build-all.sh"
       - "go.mod"
@@ -16,7 +16,7 @@ on:
     paths:
       - "cmd/clawroot-gui/**"
       - "cmd/clawroot-installer/**"
-      - "internal/desktop/**"
+      - "internal/**"
       - "resources/windows/**"
       - "scripts/build-all.sh"
       - "go.mod"
@@ -59,6 +59,45 @@ jobs:
           Compress-Archive -Path build\win\* -DestinationPath cmd\clawroot-installer\payload.zip -Force
           go build -tags installer -trimpath -ldflags "-s -w -H=windowsgui" -o build\ClawRoot-setup.exe .\cmd\clawroot-installer
           if ($LASTEXITCODE -ne 0) { throw "setup build failed" }
+
+      - name: Run engine unit tests
+        shell: pwsh
+        run: |
+          go test ./internal/catalog ./internal/mirror
+          if ($LASTEXITCODE -ne 0) { throw "unit tests failed" }
+
+      - name: Probe WSL availability
+        id: wsl
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ok = $false
+          try {
+            $null = & wsl.exe --status 2>&1
+            if ($LASTEXITCODE -eq 0) { $ok = $true }
+          } catch {}
+          if (-not $ok) {
+            try {
+              $null = & wsl.exe --list --quiet 2>&1
+              if ($LASTEXITCODE -eq 0) { $ok = $true }
+            } catch {}
+          }
+          Write-Host "WSL available: $ok"
+          "available=$($ok.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Smoke test WSL multi-distro install
+        if: steps.wsl.outputs.available == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $env:CLAWROOT_HOME = Join-Path $env:RUNNER_TEMP "clawroot-wsl"
+          Remove-Item -Recurse -Force $env:CLAWROOT_HOME -ErrorAction SilentlyContinue
+          & .\build\win\clawroot.exe install alpine --name wsl-smoke
+          if ($LASTEXITCODE -ne 0) { throw "WSL install failed" }
+          & .\build\win\clawroot.exe exec wsl-smoke 'cat /etc/os-release'
+          if ($LASTEXITCODE -ne 0) { throw "WSL exec failed" }
+          & .\build\win\clawroot.exe remove wsl-smoke --force
+          if ($LASTEXITCODE -ne 0) { throw "WSL remove failed" }
 
       - name: Smoke test engine CLI
         shell: pwsh

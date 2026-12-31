@@ -4,7 +4,7 @@
 
 ```bash
 pkg install proot xz
-git clone https://github.com/Cyre-Castorice114/ClawRoot.git
+git clone https://github.com/clawclaw-neko/ClawRoot.git
 cd ClawRoot
 ./install.sh
 clawroot doctor

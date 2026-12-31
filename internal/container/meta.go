@@ -10,6 +10,7 @@ import (
 	"clawroot/internal/manifest"
 	"clawroot/internal/mirror"
 	"clawroot/internal/util"
+	"clawroot/internal/wsl"
 )
 
 type Meta struct {
@@ -31,6 +32,8 @@ type Meta struct {
 	Files       int          `json:"files"`
 	TotalSize   int64        `json:"total_size"`
 	Image       mirror.Image `json:"image"`
+	Backend     string       `json:"backend,omitempty"`
+	WSLDistro   string       `json:"wsl_distro,omitempty"`
 }
 
 type Container struct {
@@ -95,8 +98,18 @@ func Load(name string) (*Container, error) {
 	if c.Meta.Name == "" {
 		c.Meta.Name = name
 	}
+	if c.Meta.Backend == "wsl" {
+		if c.Meta.WSLDistro == "" {
+			c.Meta.WSLDistro = wsl.DistroPrefix + name
+		}
+		c.Rootfs = wsl.RootfsPath(c.Meta.WSLDistro)
+	}
 	return c, nil
 }
+
+// IsWSL reports whether the container is backed by a Windows Subsystem for
+// Linux distribution instead of a local rootfs directory.
+func (c *Container) IsWSL() bool { return c.Meta.Backend == "wsl" }
 
 func (c *Container) SaveMeta() error {
 	c.Meta.Updated = util.Now()

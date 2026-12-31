@@ -9,7 +9,7 @@
 
 <img src="docs/public/icon.png" width="112" alt="ClawRoot icon">
 
-在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、完整性、PTY 与共享盘），配套全新的原生 Android 应用；Windows 版提供 MSYS2 运行时与原生 GUI。
+在 Android / Termux 上运行完整 Linux 发行版的容器管理工具：内核由 Go 重写（安装、镜像、完整性、PTY 与共享盘），配套全新的原生 Android 应用；Windows 版提供 MSYS2 原生运行时与原生 GUI，并可通过 WSL 运行 Debian、Ubuntu、Alpine 等其他发行版。
 
 > 打开应用就能得到一个可见于系统文件管理器的共享盘；默认提示符是 `root@localhost`。
 
@@ -26,7 +26,7 @@
 - **全新界面**：分层实色卡片、暖橙与青绿点缀、完整的浅色/深色/跟随系统主题，全部使用渐变、描边、层次与动效，不使用 blur / 毛玻璃。
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
 - **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
-- **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序，使用 MSYS2 作为 POSIX 运行时，不依赖 WSL，也不是 proot。
+- **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序；MSYS2 无需 WSL 即可运行，其他 Linux 发行版通过 WSL 安装。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用
@@ -67,16 +67,17 @@ pkg install golang proot xz
 ./build/clawroot version
 ```
 
-## Windows（MSYS2）
+## Windows（MSYS2 + WSL）
 
-Windows 版使用 MSYS2 作为原生 POSIX 运行时，不依赖 WSL，也不是 proot：
+Windows 版有两条运行路径：**MSYS2** 作为原生 POSIX 运行时（不需要 WSL，也不是 proot），以及 **WSL** 导入 Debian、Ubuntu、Alpine、Arch、Fedora 等其他发行版。使用非 MSYS2 发行版前，请先在管理员 PowerShell 中运行 `wsl --install` 并重启 Windows（Windows 10 2004+ / Windows 11，建议 WSL 2）。
 
 1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.0-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.0-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
 2. 安装程序默认使用 `%LOCALAPPDATA%\Programs\ClawRoot`，会创建开始菜单快捷方式、加入用户 PATH，并在「应用和功能」中注册卸载项。
-3. 首次启动后在「安装」页选择 **MSYS2** 安装；「容器」页支持终端、文件浏览、检查、修复和删除；工具箱提供镜像切换、常用命令、Xorg + XFCE + TigerVNC 桌面、建用户、改 root 名、时区、清理和中文字体。
-4. VNC 桌面启动后连接 `127.0.0.1:5901`；`clawroot.exe` 可直接在 cmd / PowerShell 中使用，与 GUI 共用同一个引擎。
+3. 首次启动后在「安装」页选择 **MSYS2** 可直接安装；选择 Debian、Ubuntu、Alpine、Arch、Fedora 等发行版时，ClawRoot 会下载 LXC 镜像并通过 `wsl --import` 导入为 WSL 发行版（`ClawRoot-<容器名>`）。
+4. 「容器」页支持打开终端、浏览文件和删除；工具箱会自动识别 apt / apk / pacman / dnf / zypper / xbps，提供常用命令、sudo 用户、修改 root 用户名、时区、清理、字体和桌面 VNC 等操作。WSL 容器可通过 `\\wsl$\<发行版>\` 访问文件。
+5. VNC 桌面启动后连接 `127.0.0.1:5901`；`clawroot.exe` 可直接在 cmd / PowerShell 中使用，与 GUI 共用同一个引擎。
 
-> 未签名的 setup 可能被 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可，或者直接使用 ZIP 版。GUI 和 setup 使用 Windows GUI 子系统，并内嵌 Common Controls 6 manifest 与 ClawRoot 图标。
+WSL 容器目前不支持完整性检查/修复和备份。未签名的 setup 可能被 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可，或者直接使用 ZIP 版。GUI 和 setup 使用 Windows GUI 子系统，并内嵌 Common Controls 6 manifest 与 ClawRoot 图标。
 
 ## 快速开始
 
@@ -202,6 +203,10 @@ Android 11+ 请在「设置 → 共享盘 → 授权」开启所有文件访问�
 **没有 root 能用吗？**
 
 可以。PRoot 通过 `-0` 模拟 root，共享盘使用 mirror 模式，eject 时自动回写。
+
+**为什么安装后旧应用还在？**
+
+ClawRoot 使用新包名 `io.clawroot.app`，与旧版 TClaw 并存；卸载旧版即可。
 
 ## 仓库结构
 

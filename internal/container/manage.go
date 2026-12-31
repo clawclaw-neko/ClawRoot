@@ -15,6 +15,7 @@ import (
 	"clawroot/internal/catalog"
 	"clawroot/internal/extract"
 	"clawroot/internal/util"
+	"clawroot/internal/wsl"
 )
 
 func (c *Container) Remove(force, keepCache bool) error {
@@ -26,6 +27,17 @@ func (c *Container) Remove(force, keepCache bool) error {
 		return err
 	}
 	defer lock.Release()
+	if c.IsWSL() {
+		if c.Meta.WSLDistro != "" && wsl.IsInstalled(c.Meta.WSLDistro) {
+			_ = wsl.Terminate(c.Meta.WSLDistro)
+			if err := wsl.Unregister(c.Meta.WSLDistro); err != nil {
+				return err
+			}
+		}
+		if c.Meta.WSLDistro != "" {
+			_ = os.RemoveAll(filepath.Join(Home(), "wsl", c.Meta.WSLDistro))
+		}
+	}
 	if err := os.RemoveAll(c.Dir); err != nil {
 		return err
 	}
@@ -75,12 +87,19 @@ func Rename(oldName, newName string) error {
 	}
 	c.Name = newName
 	c.Dir = dst
-	c.Rootfs = filepath.Join(dst, "rootfs")
+	if c.IsWSL() {
+		c.Rootfs = wsl.RootfsPath(c.Meta.WSLDistro)
+	} else {
+		c.Rootfs = filepath.Join(dst, "rootfs")
+	}
 	c.Meta.Name = newName
 	return c.SaveMeta()
 }
 
 func (c *Container) Backup(dest string) (string, error) {
+	if c.IsWSL() {
+		return "", fmt.Errorf("backup of WSL containers is not supported yet")
+	}
 	if dest == "" {
 		home, _ := os.UserHomeDir()
 		dest = filepath.Join(home, fmt.Sprintf("clawroot-backup-%s-%s.tar.gz", c.Name, time.Now().Format("20060102-150405")))

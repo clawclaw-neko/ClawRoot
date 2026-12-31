@@ -594,7 +594,7 @@ public final class SettingsPane {
         card.addView(Ui.spacer(ctx, 10));
         card.addView(linkRow(ctx, "项目主页", "https://github.com/" + Updater.REPO));
         card.addView(linkRow(ctx, "问题反馈", "https://github.com/" + Updater.REPO + "/issues"));
-        card.addView(linkRow(ctx, "文档站", "https://cyrene-castorice114.github.io/ClawRoot/"));
+        card.addView(linkRow(ctx, "文档站", "https://clawclaw-neko.github.io/ClawRoot/"));
         card.addView(Ui.text(ctx, "内置 proot 来自 Termux（GPL-2.0），详见 THIRD_PARTY_NOTICES。",
                 11, Ui.MUTED, false));
         card.addView(Ui.spacer(ctx, 10));

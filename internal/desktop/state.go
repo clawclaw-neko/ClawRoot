@@ -83,7 +83,9 @@ func loadRows() []Row {
 	for _, c := range list {
 		icon, iconFile, color := distroInfo(c.Meta.Distro)
 		state := "已停止"
-		if c.IsRunning() {
+		if c.IsWSL() {
+			state = "WSL"
+		} else if c.IsRunning() {
 			state = "运行中"
 		}
 		rows = append(rows, Row{

@@ -11,29 +11,39 @@ import (
 
 var msys2Re = regexp.MustCompile(`msys2-base-x86_64-(\d{8})\.tar\.xz`)
 
-// ResolveMSYS2 finds the newest MSYS2 base archive on the configured mirrors.
-func ResolveMSYS2(providers []catalog.Provider, opts Options, logf func(string, ...any)) (*Image, error) {
-	if logf == nil {
-		logf = func(string, ...any) {}
-	}
+// msys2Candidate describes where a mirror publishes MSYS2 base archives.
+type msys2Candidate struct {
+	base string
+	path string
+	id   string
+}
+
+func msys2Candidates(providers []catalog.Provider) []msys2Candidate {
 	seen := map[string]bool{}
-	type candidate struct {
-		base string
-		id   string
-	}
-	var bases []candidate
+	var bases []msys2Candidate
 	for _, p := range providers {
 		if p.Base == "" || seen[p.Base] {
 			continue
 		}
 		seen[p.Base] = true
-		bases = append(bases, candidate{base: strings.TrimRight(p.Base, "/"), id: p.ID})
+		bases = append(bases, msys2Candidate{base: strings.TrimRight(p.Base, "/"), path: "/msys2/distrib/x86_64/", id: p.ID})
 	}
-	bases = append(bases, candidate{base: "https://repo.msys2.org", id: "msys2"})
+	// The official repository serves the base archive under /distrib/x86_64/,
+	// while the Chinese mirrors currently expose it under /msys2/distrib/x86_64/.
+	bases = append(bases, msys2Candidate{base: "https://repo.msys2.org", path: "/distrib/x86_64/", id: "msys2"})
+	return bases
+}
+
+// ResolveMSYS2 finds the newest MSYS2 base archive on the configured mirrors.
+func ResolveMSYS2(providers []catalog.Provider, opts Options, logf func(string, ...any)) (*Image, error) {
+	if logf == nil {
+		logf = func(string, ...any) {}
+	}
+	bases := msys2Candidates(providers)
 
 	var lastErr error
 	for _, c := range bases {
-		dir := c.base + "/msys2/distrib/x86_64/"
+		dir := c.base + c.path
 		body, err := fetch(dir, opts)
 		if err != nil {
 			lastErr = err

@@ -13,7 +13,7 @@ import java.net.URL;
 /** Checks GitHub releases for a newer ClawRoot build. */
 public final class Updater {
 
-    public static final String REPO = "Cyrene-Castorice114/ClawRoot";
+    public static final String REPO = "clawclaw-neko/ClawRoot";
     public static final String API = "https://api.github.com/repos/" + REPO + "/releases/latest";
     public static final String RELEASES_PAGE = "https://github.com/" + REPO + "/releases";
 

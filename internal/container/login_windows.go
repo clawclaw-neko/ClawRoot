@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"clawroot/internal/util"
+	"clawroot/internal/wsl"
 )
 
 // GuestEnv returns the environment handed to the MSYS2 shell.
@@ -41,6 +42,15 @@ func (c *Container) bashPath() string {
 }
 
 func (c *Container) checkRuntime() error {
+	if c.IsWSL() {
+		if c.Meta.WSLDistro == "" {
+			return fmt.Errorf("container %s has no WSL distribution recorded", c.Name)
+		}
+		if !wsl.IsInstalled(c.Meta.WSLDistro) {
+			return fmt.Errorf("WSL distribution %s is missing; reinstall the container", c.Meta.WSLDistro)
+		}
+		return nil
+	}
 	bash := c.bashPath()
 	if !util.Exists(bash) {
 		return fmt.Errorf("container %s is missing usr/bin/bash.exe; reinstall the MSYS2 environment", c.Name)
@@ -49,6 +59,23 @@ func (c *Container) checkRuntime() error {
 }
 
 func (c *Container) Command(opt RunOptions) (*exec.Cmd, error) {
+	if c.IsWSL() {
+		if err := c.checkRuntime(); err != nil {
+			return nil, err
+		}
+		argv := opt.Command
+		if len(argv) == 1 && strings.ContainsAny(argv[0], " |&;<>()$`\\\"'") {
+			argv = []string{"/bin/sh", "-c", argv[0]}
+		}
+		if len(argv) == 3 && (argv[0] == "/bin/sh" || argv[0] == "sh" || argv[0] == "/bin/bash" || argv[0] == "bash") && argv[1] == "-c" {
+			argv = wsl.ShellCommandBase64(argv[2])
+		}
+		cmd := wsl.Command(c.Meta.WSLDistro, opt.WorkDir, argv)
+		if cmd == nil {
+			return nil, errNotSupported
+		}
+		return cmd, nil
+	}
 	if err := c.checkRuntime(); err != nil {
 		return nil, err
 	}

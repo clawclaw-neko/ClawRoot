@@ -36,6 +36,7 @@ type mw struct {
 	installBtn  *walk.PushButton
 	progress    *walk.ProgressBar
 	installLog  *walk.TextEdit
+	installAuto string
 
 	tools     *walk.ListBox
 	toolLog   *walk.TextEdit
@@ -270,6 +271,13 @@ func (m *mw) runCheck(name string) {
 			m.uiStatus("检查失败: " + err.Error())
 			return
 		}
+		if c.IsWSL() {
+			m.uiStatus("WSL 容器暂不支持完整性检查")
+			m.uiCall(func() {
+				walk.MsgBox(m, appTitle, "WSL 容器暂不支持完整性检查/修复，请直接使用发行版自己的包管理器维护。", walk.MsgBoxIconInformation)
+			})
+			return
+		}
 		res, err := c.Check(container.CheckOptions{})
 		if err != nil {
 			m.uiStatus("检查失败: " + err.Error())
@@ -289,6 +297,13 @@ func (m *mw) runRepair(name string) {
 		c, err := container.Load(name)
 		if err != nil {
 			m.uiStatus("修复失败: " + err.Error())
+			return
+		}
+		if c.IsWSL() {
+			m.uiStatus("WSL 容器暂不支持完整性修复")
+			m.uiCall(func() {
+				walk.MsgBox(m, appTitle, "WSL 容器暂不支持完整性检查/修复，请直接使用发行版自己的包管理器维护。", walk.MsgBoxIconInformation)
+			})
 			return
 		}
 		n, err := c.Repair(container.RepairOptions{Base: true})
@@ -369,6 +384,7 @@ func (m *mw) installPage() TabPage {
 					ComboBox{AssignTo: &m.installSrc, Model: []string{"自动", "国内镜像", "海外官方"}},
 				},
 			},
+			Label{Text: "MSYS2 原生运行；Debian / Ubuntu / Alpine 等其他发行版需要 WSL。"},
 			Composite{Layout: HBox{}, Children: []Widget{
 				PushButton{AssignTo: &m.installBtn, Text: "开始安装", OnClicked: m.startInstall},
 				PushButton{Text: "启动桌面 VNC", OnClicked: func() { m.withSelected(m.startDesktop) }},
@@ -397,8 +413,9 @@ func (m *mw) onPick() {
 		return
 	}
 	d := m.distros[idx]
-	if m.installName.Text() == "" {
+	if m.installName.Text() == "" || m.installName.Text() == m.installAuto {
 		m.installName.SetText(d.ID)
+		m.installAuto = d.ID
 	}
 	rels := d.Prefer
 	if len(rels) == 0 {
@@ -515,6 +532,8 @@ func stageLabel(s string) string {
 		return "下载"
 	case "extract":
 		return "解压"
+	case "import":
+		return "导入 WSL"
 	case "finalize":
 		return "配置"
 	case "done":
@@ -546,7 +565,7 @@ func (m *mw) startDesktop(name string) {
 			return
 		}
 		script := "command -v vncserver >/dev/null 2>&1 || { echo '请先在工具箱安装可视化桌面'; exit 1; }; " +
-			"rm -f /tmp/.X1-lock; vncserver :1 -geometry 1280x720 -depth 24 -localhost no -fg"
+			"rm -f /tmp/.X1-lock; vncserver :1 -geometry 1280x720 -depth 24 -localhost yes -SecurityTypes None -fg"
 		cmd, err := c.Command(container.RunOptions{Command: []string{"/bin/sh", "-c", script}})
 		if err != nil {
 			m.uiStatus(err.Error())
@@ -586,43 +605,6 @@ func killTree(pid int) {
 }
 
 // --------------------------------------------------------------------- tools
-
-type toolSpec struct {
-	Title string
-	Desc  string
-	Need  []string
-	Build func(vals []string) string
-}
-
-var toolList = []toolSpec{
-	{"配置 pacman 国内镜像", "把 MSYS2 的 pacman 源切换到清华 TUNA。", nil, func([]string) string {
-		return "sed -i 's|^Server = .*|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/mingw/x86_64|' /etc/pacman.d/mirrorlist.mingw64; " +
-			"sed -i 's|^Server = .*|Server = https://mirrors.tuna.tsinghua.edu.cn/msys2/msys/$arch|' /etc/pacman.d/mirrorlist.msys; echo 已切换国内镜像"
-	}},
-	{"安装常用命令", "git vim curl wget unzip nano python。", nil, func([]string) string {
-		return "pacman -Sy --noconfirm --needed git vim curl wget unzip nano python; echo 完成"
-	}},
-	{"安装可视化桌面", "Xorg + XFCE + TigerVNC。", nil, func([]string) string {
-		return "pacman -Sy --noconfirm --needed mingw-w64-x86_64-xorg-server mingw-w64-x86_64-tigervnc mingw-w64-x86_64-xfce4 mingw-w64-x86_64-xfce4-terminal; echo 已安装"
-	}},
-	{"新建 sudo 用户", "创建用户并配置 sudoers。", []string{"user", "pass"}, func(v []string) string {
-		return fmtSprintf("id %s >/dev/null 2>&1 || useradd -m -s /bin/bash %s; echo '%s:%s' | chpasswd; "+
-			"mkdir -p /etc/sudoers.d; echo '%s ALL=(ALL) ALL' > /etc/sudoers.d/clawroot-%s; echo ok", v[0], v[0], v[0], v[1], v[0], v[0])
-	}},
-	{"修改 root 用户名", "重命名 UID 0（保留 /root）。", []string{"name"}, func(v []string) string {
-		n := v[0]
-		return fmtSprintf("cp -a /etc/passwd /etc/passwd.clawroot.bak; sed -i 's/^root:/%s:/' /etc/passwd; sed -i 's/^root:/%s:/' /etc/group; echo 已改名 %s", n, n, n)
-	}},
-	{"设置时区", "TZ=Asia/Shanghai。", nil, func([]string) string {
-		return "export TZ=Asia/Shanghai; date; echo ok"
-	}},
-	{"清理空间", "pacman 缓存与临时目录。", nil, func([]string) string {
-		return "pacman -Sc --noconfirm; rm -rf /tmp/* /var/tmp/*; du -sh / 2>/dev/null; echo ok"
-	}},
-	{"安装中文环境", "Noto CJK 字体与 locale。", nil, func([]string) string {
-		return "pacman -Sy --noconfirm --needed mingw-w64-x86_64-noto-fonts; echo 已安装中文字体"
-	}},
-}
 
 func (m *mw) toolsPage() TabPage {
 	names := make([]string, len(toolList))
