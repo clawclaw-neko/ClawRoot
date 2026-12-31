@@ -27,6 +27,7 @@
 | `docker env [name]` / `docker wsl <container>` | Windows の WSL Docker 環境 |
 | `docker desktop` | Docker Desktop インストーラーのダウンロードと起動（Windows） |
 | `docker guide` | リモート Docker アクセスの手順 |
+| `netcheck [--json]` | DNS とミラーの接続診断 |
 | `doctor [--json]` | 環境診断 |
 | `completions bash` | シェル補完 |
 

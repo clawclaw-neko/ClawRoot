@@ -145,7 +145,7 @@ func cmdCompletions(args []string) int {
 	}
 	cmds := []string{"list", "distros", "install", "login", "exec", "ps", "kill", "info",
 		"config", "mirror", "check", "repair", "complete", "backup", "restore", "reset",
-		"rename", "remove", "copy", "doctor", "drive", "mt", "serve", "docker", "help", "version"}
+		"rename", "remove", "copy", "doctor", "drive", "mt", "serve", "docker", "netcheck", "help", "version"}
 	switch shell {
 	case "bash":
 		fmt.Printf(`_clawroot() {

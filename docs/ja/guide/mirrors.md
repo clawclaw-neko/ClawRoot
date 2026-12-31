@@ -21,3 +21,14 @@ clawroot config set download_timeout 90
 ## イメージキャッシュ
 
 イメージは `~/.clawroot/cache` に保存されます。`keep_cache` でインストール後の保持を、`cache_max_size` で上限（既定 `8G`）を制御します。
+
+## ネットワーク診断
+
+`clawroot netcheck` は設定済みの全ミラーについて DNS 解決と HTTP 到達性を確認します。Android・Windows・Web の設定画面からも同じ診断を実行できます。
+
+```bash
+clawroot netcheck
+clawroot netcheck --json
+```
+
+Android のアプリサンドボックスには `/etc/resolv.conf` がないため、利用可能な DNS 設定がない場合は公共リゾルバーにフォールバックします。`netcheck` は現在の DNS サーバーと各ミラーの実際のエラーを表示します。

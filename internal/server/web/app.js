@@ -581,6 +581,31 @@ async function saveConfig(patch) {
   } catch (e) { toast(e.message, 'err'); }
 }
 
+async function runNetcheck() {
+  const btn = qs('#netcheck-btn');
+  if (!btn) return;
+  btn.disabled = true;
+  btn.textContent = '检查中…';
+  try {
+    const r = await api('/api/netcheck');
+    const dns = (r.dns || []).join(', ') || '系统解析器';
+    let html = `<div class="card"><h3>${escapeHtml(r.platform || '?')} · ${escapeHtml(r.region || '?')}</h3>
+      <p class="hint">DNS（${escapeHtml(r.dns_mode || 'system')}）：${escapeHtml(dns)}</p></div>`;
+    (r.providers || []).forEach((p) => {
+      html += `<div class="card"><div class="row"><label>${escapeHtml(p.id)}</label>
+        <span>${p.ok ? 'OK' : '失败'} · ${Number(p.latency_ms || 0)}ms</span></div>`;
+      if (p.error) html += `<p class="hint">${escapeHtml(p.error)}</p>`;
+      html += '</div>';
+    });
+    openSheet('网络诊断', html);
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '运行网络诊断';
+  }
+}
+
 function openSheet(title, html) {
   qs('#sheet-title').textContent = title;
   qs('#sheet-body').innerHTML = html;
@@ -600,6 +625,7 @@ function wire() {
   qs('#term-back').onclick = closeTerminal;
   qs('#btn-refresh').onclick = () => { loadContainers(); toast('已刷新'); };
   qs('#btn-docker-refresh').onclick = () => { loadDocker(); toast('已刷新'); };
+  qs('#netcheck-btn').onclick = runNetcheck;
   qs('#distro-search').oninput = renderDistros;
   qsa('#region-segment button').forEach((b) => b.onclick = async () => {
     qsa('#region-segment button').forEach((x) => x.classList.remove('on'));

@@ -27,6 +27,7 @@
 | `docker env [name]` / `docker wsl <container>` | Windows WSL Docker 环境 |
 | `docker desktop` | 下载并启动 Docker Desktop 安装器（Windows） |
 | `docker guide` | 远程 Docker 访问指引 |
+| `netcheck [--json]` | DNS 与镜像站连通性诊断 |
 | `doctor [--json]` | 环境诊断 |
 | `completions bash` | Shell 补全 |
 

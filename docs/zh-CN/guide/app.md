@@ -1,6 +1,6 @@
 # Android 应用
 
-ClawRoot 安卓端是原生 Java 应用，和 CLI 共用同一个 Go 引擎。从 GitHub Releases 下载 `ClawRoot-1.0.0-arm64.apk`（arm64）安装即可。
+ClawRoot 安卓端是原生 Java 应用，和 CLI 共用同一个 Go 引擎。从 GitHub Releases 下载 `ClawRoot-1.0.1-arm64.apk`（arm64）安装即可。
 
 ## 功能一览
 

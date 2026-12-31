@@ -14,7 +14,7 @@ wsl --install
 WSL 2 is recommended and requires virtualization support in firmware. 
 ## Install
 
-1. Download `ClawRoot-1.0.0-<arch>-setup.exe` from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.0-windows-<arch>.zip` and run `clawroot-gui.exe`.
+1. Download `ClawRoot-1.0.1-<arch>-setup.exe` from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.1-windows-<arch>.zip` and run `clawroot-gui.exe`.
 2. The installer uses `%LOCALAPPDATA%\Programs\ClawRoot` by default, creates a Start Menu shortcut, adds the directory to the user PATH and registers an uninstall entry in Apps & Features.
 
 ## Choosing a distribution

@@ -572,6 +572,17 @@ public final class SettingsPane {
         diagRow.addView(logs, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         diag.addView(diagRow);
+        TextView net = Ui.button(ctx, "网络诊断（DNS 与镜像连通性）", false);
+        LinearLayout.LayoutParams netParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        netParams.topMargin = Ui.dp(ctx, 8);
+        net.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                runNetCheck();
+            }
+        });
+        diag.addView(net, netParams);
         form.addView(diag);
         form.addView(Ui.spacer(ctx, 12));
     }
@@ -714,6 +725,69 @@ public final class SettingsPane {
             });
         } catch (Exception ignored) {
         }
+    }
+
+    private void runNetCheck() {
+        final android.app.Dialog dialog = Ui.progressDialog(host, "正在检查 DNS 与镜像连通性…");
+        App.get().api.request("GET", "/api/netcheck", null, 30000,
+                new io.clawroot.app.Api.Callback() {
+                    @Override
+                    public void onResult(JSONObject result, String error) {
+                        if (dialog.isShowing()) {
+                            dialog.dismiss();
+                        }
+                        if (error != null) {
+                            Popup.alert(host, "网络诊断", "检查失败：" + error);
+                            return;
+                        }
+                        showNetCheck(result);
+                    }
+                });
+    }
+
+    private void showNetCheck(JSONObject report) {
+        Sheet sheet = Sheet.create(host, "网络诊断");
+        JSONObject r = report == null ? new JSONObject() : report;
+        sheet.content.addView(Ui.text(host,
+                "平台 " + r.optString("platform", "?") + " · 区域 " + r.optString("region", "?"),
+                12, Ui.MUTED, false));
+        sheet.content.addView(Ui.spacer(host, 6));
+        JSONArray dns = r.optJSONArray("dns");
+        StringBuilder dnsText = new StringBuilder();
+        if (dns != null) {
+            for (int i = 0; i < dns.length(); i++) {
+                if (i > 0) {
+                    dnsText.append(", ");
+                }
+                dnsText.append(dns.optString(i));
+            }
+        }
+        sheet.content.addView(Ui.text(host, "DNS（" + r.optString("dns_mode", "system") + "）：" +
+                (dnsText.length() == 0 ? "系统解析器" : dnsText.toString()), 12, Ui.MUTED, false));
+        sheet.content.addView(Ui.spacer(host, 10));
+        JSONArray providers = r.optJSONArray("providers");
+        if (providers == null) {
+            sheet.content.addView(Ui.text(host, "没有可用结果", 12, Ui.MUTED, false));
+        } else {
+            for (int i = 0; i < providers.length(); i++) {
+                JSONObject p = providers.optJSONObject(i);
+                if (p == null) {
+                    continue;
+                }
+                boolean ok = p.optBoolean("ok");
+                LinearLayout card = Ui.card(host);
+                card.addView(Ui.text(host, p.optString("id") + "  " + (ok ? "OK" : "失败") +
+                        "  " + p.optLong("latency_ms") + "ms", 13, ok ? Ui.GOOD : Ui.BAD, true));
+                String err = p.optString("error", "");
+                if (!err.isEmpty()) {
+                    card.addView(Ui.spacer(host, 4));
+                    card.addView(Ui.mono(host, err, 10, Ui.MUTED));
+                }
+                sheet.content.addView(card);
+                sheet.content.addView(Ui.spacer(host, 8));
+            }
+        }
+        sheet.show();
     }
 
     private void runProotCheck() {

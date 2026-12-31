@@ -20,11 +20,12 @@ import (
 	"clawroot/internal/config"
 	"clawroot/internal/container"
 	"clawroot/internal/docker"
+	"clawroot/internal/netcheck"
 	"clawroot/internal/pty"
 	"clawroot/internal/util"
 )
 
-const Version = "1.0.0"
+const Version = "1.0.1"
 
 type Job struct {
 	ID      string   `json:"id"`
@@ -280,6 +281,9 @@ func (s *Server) routes(mux *http.ServeMux) {
 		writeJSON(w, 200, docker.Detect())
 	}))
 	mux.HandleFunc("/api/docker/install", s.auth(s.handleDockerInstall))
+	mux.HandleFunc("/api/netcheck", s.auth(func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, netcheck.Run())
+	}))
 	mux.HandleFunc("/ws/terminal", s.authTerminal)
 	mux.Handle("/", staticHandler())
 }

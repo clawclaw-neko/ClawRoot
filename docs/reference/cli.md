@@ -27,6 +27,7 @@ Run `clawroot <command> --help` or `clawroot help` for the built-in summary.
 | `docker env [name]` / `docker wsl <container>` | Windows WSL Docker environment |
 | `docker desktop` | Download and launch Docker Desktop (Windows) |
 | `docker guide` | Remote Docker access guide |
+| `netcheck [--json]` | DNS and mirror connectivity diagnostics |
 | `doctor [--json]` | Environment diagnostics |
 | `completions bash` | Shell completion |
 

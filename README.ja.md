@@ -28,11 +28,12 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
 - **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。MSYS2 は WSL なしでネイティブ実行でき、他の Linux ディストリビューションは WSL で実行します。
 - **Docker 環境** — Android 版は Docker CLI / リモートホストの手順と Podroid のローカル VM 入口を提供し、Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
+- **ネットワーク診断** — `clawroot netcheck` と Android / Windows / Web の設定画面で DNS とミラーへの到達性を確認し、実際のエラーを表示します。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ
 
-[Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
+[Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.1-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
 
 ### 権限
 
@@ -72,7 +73,7 @@ pkg install golang proot xz
 
 Windows 版には 2 つの実行環境があります。**MSYS2** は WSL も PRoot も使わずネイティブに動作し、**WSL** は Debian、Ubuntu、Alpine、Arch、Fedora などのディストリビューションをインポートします。MSYS2 以外を使う場合は、管理者 PowerShell で `wsl --install` を実行して Windows を再起動してください（Windows 10 2004 以降 / Windows 11、WSL 2 推奨）。
 
-1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
+1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.1-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.1-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
 2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` を使い、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
 3. 初回起動後、「インストール」ページで **MSYS2** を選ぶとネイティブに導入できます。Debian、Ubuntu、Alpine、Arch、Fedora などを選ぶと、ClawRoot が LXC イメージをダウンロードして `wsl --import` で `ClawRoot-<コンテナー>` という WSL ディストリビューションとしてインポートします。
 4. 「コンテナー」ページでは端末を開く、ファイルを閲覧する、削除するといった操作ができます。WSL コンテナーのファイルは `\\wsl$\<ディストリビューション>\` で参照されます。ツールボックスは apt / apk / pacman / dnf / zypper / xbps を検出し、定番コマンド、sudo ユーザー、root 名変更、タイムゾーン、掃除、フォント、デスクトップ VNC などを提供します。
@@ -117,9 +118,10 @@ clawroot install debian --mirror tuna
 | `docker status` / `docker install` | Docker 環境の確認 / Linux ホストへのインストール |
 | `docker env [name]` / `docker wsl <container>` | Windows の WSL Docker 環境 |
 | `docker desktop` | Docker Desktop インストーラーのダウンロードと起動 |
+| `netcheck [--json]` | DNS とミラーの接続診断 |
 | `doctor` | 環境診断 |
 
-多言語の完全なドキュメントは [ドキュメントサイト](https://clawclaw-neko.github.io/ClawRoot/) にあります（English / 简体中文 / 繁體中文 / 日本語）。
+多言語の完全なドキュメントは [ドキュメントサイト](https://clawclaw-neko.github.io/ClawRoot/) にあります（English / 简体中文 / 繁體中文 / 日本語）。変更履歴は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ## Android のビルド
 

@@ -14,7 +14,7 @@ wsl --install
 WSL 2 を推奨します。ファームウェアで仮想化が有効になっている必要があります。
 ## インストール
 
-1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.0-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.0-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
+1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.1-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.1-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
 2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` を使い、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
 
 ## ディストリビューションの選択

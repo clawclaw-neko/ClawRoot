@@ -48,6 +48,7 @@ INTEGRATION
   docker wsl <container>                     Install Docker Engine in a WSL container (Windows)
   docker desktop                             Install Docker Desktop (Windows)
   docker guide                               Show remote Docker access guidance
+  netcheck [--json]                          Diagnose DNS and mirror connectivity
 
 MISC
   help | version | completions <shell>

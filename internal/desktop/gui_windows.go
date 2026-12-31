@@ -210,7 +210,7 @@ func (m *mw) setStatus(s string) {
 func (m *mw) uiCall(fn func())  { m.Synchronize(fn) }
 func (m *mw) uiStatus(s string) { m.uiCall(func() { m.setStatus(s) }) }
 
-func versionString() string { return "1.0.0" }
+func versionString() string { return "1.0.1" }
 
 // ---------------------------------------------------------------- containers
 
@@ -835,6 +835,7 @@ func (m *mw) settingsPage() TabPage {
 			Composite{Layout: HBox{}, Children: []Widget{
 				PushButton{Text: "保存", OnClicked: m.saveSettings},
 				PushButton{Text: "打开数据目录", OnClicked: func() { openPath(util.HomeDir()) }},
+				PushButton{Text: "网络诊断", OnClicked: m.runNetCheck},
 				HSpacer{},
 			}},
 		},

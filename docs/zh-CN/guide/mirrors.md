@@ -21,3 +21,14 @@ clawroot config set download_timeout 90
 ## 镜像缓存
 
 下载的镜像保存在 `~/.clawroot/cache`。`keep_cache` 控制安装后是否保留镜像，`cache_max_size` 限制缓存上限（默认 `8G`）。
+
+## 网络诊断
+
+使用 `clawroot netcheck` 检查所有已配置镜像站的 DNS 解析和 HTTP 连通性；Android 设置页、Windows 设置页和网页设置页也提供同一个诊断入口。
+
+```bash
+clawroot netcheck
+clawroot netcheck --json
+```
+
+Android 的应用沙盒没有 `/etc/resolv.conf`，引擎在没有可用 DNS 配置时会使用公共解析器回退。`netcheck` 会显示当前 DNS 服务器和每个镜像站的具体错误。
