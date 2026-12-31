@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -23,6 +24,12 @@ func executableFile(path string) bool {
 }
 
 func XZBinary() string {
+	// On Windows an xz.exe found on PATH is usually an MSYS/Git tool that
+	// mishandles native Windows paths. Prefer the pure-Go decoder there so
+	// extraction does not depend on an unrelated installation.
+	if runtime.GOOS == "windows" {
+		return ""
+	}
 	if custom := os.Getenv("CLAWROOT_XZ"); custom != "" && executableFile(custom) {
 		return custom
 	}
