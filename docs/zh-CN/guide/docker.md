@@ -1,15 +1,23 @@
 # Docker 环境
 
-ClawRoot 在 Android 应用、Linux 网页界面和 Windows GUI 中都提供了 Docker 板块。Android 应用运行在普通 proot 环境中，不能运行 Docker daemon；Linux 与 Windows 则可以安装可用的 Docker Engine 或 Docker Desktop。
+ClawRoot 在 Android 应用、Linux 网页界面和 Windows GUI 中都提供了 Docker 板块。Android 应用通过 Podroid/QEMU 虚拟机运行本地 Docker；Linux 与 Windows 使用 Docker Engine 或 Docker Desktop。
 
 ## Android 与 Termux
 
-Android 应用使用 proot，无法提供 Docker daemon 所需的内核 namespace 和 cgroup 权限。应用中的 Docker 页会明确说明这一点，并给出 Docker CLI / 远程主机指引，而不会假装在本地安装 daemon。
+普通 proot 容器无法提供 Docker daemon 所需的内核 namespace 和 cgroup 权限，因此 ClawRoot 的 Android 应用使用本地 QEMU 虚拟机运行 Docker。VM 资源来自 Podroid v1.3.0 的 QEMU、内核、initramfs 和 Alpine rootfs（包含 Docker、Podman、LXC），不会打进 ClawRoot APK；首次使用时从 Podroid Release 下载（约 310 MB），并校验 SHA-256。
 
-1. 在一台 Linux 或 Windows 主机上安装 Docker Engine 或 Docker Desktop。
-2. 开启远程 Docker 访问或使用 SSH 隧道；不要把 `2375` 端口直接暴露到公网。
-3. 在 ClawRoot 的 Linux 容器里安装 Docker CLI，并让它连接到那台主机。
-4. 使用 `docker ps` 验证。
+1. 打开 Android 应用的 Docker 页，点击“准备 VM 资源”。
+2. 等待下载和解压完成，点击“启动 VM”。首次启动会初始化 2 GB 稀疏磁盘，可能需要几分钟。
+3. VM 就绪后点击“打开 Docker 终端”，使用 `root` / `podroid` 登录，运行 `docker ps`。
+4. 应用仍保留远程 Docker 指引，用于连接 Linux 或 Windows 主机上的 Docker。
+
+```bash
+# 在 Android VM 终端里
+docker ps
+docker run --rm alpine echo "hello from the VM"
+```
+
+如果连接 Linux 或 Windows 主机上的远程 Docker：
 
 ```bash
 # Debian / Ubuntu 容器：安装 CLI（daemon 不会在 proot 里运行）
@@ -18,15 +26,13 @@ apt-get update && apt-get install -y docker.io
 # 临时 TCP 连接（只在可信局域网或 TLS 隧道中使用）
 export DOCKER_HOST=tcp://192.168.1.20:2375
 docker ps
-```
 
-```bash
 # 更安全的 SSH 隧道
 ssh -L 2375:localhost:2375 user@host
 docker -H tcp://127.0.0.1:2375 ps
 ```
 
-如果要在手机上本地运行 Docker，Android 应用的 Docker 页还提供 [Podroid](https://github.com/ExTV/Podroid) 入口。Podroid 是一个独立的 GPLv2 应用，使用 QEMU/UML 运行 Alpine 虚拟机，并预装 Docker、Podman 和 LXC。ClawRoot 不内置 Podroid 或其虚拟机镜像。
+Podroid 是独立的 GPLv2 项目；VM 资源包含 QEMU、Linux 内核（GPLv2）以及各自带有许可证的 Alpine 软件包。ClawRoot 的 VM 启动器为独立实现。
 
 ```bash
 clawroot docker status

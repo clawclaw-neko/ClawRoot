@@ -210,7 +210,7 @@ func (m *mw) setStatus(s string) {
 func (m *mw) uiCall(fn func())  { m.Synchronize(fn) }
 func (m *mw) uiStatus(s string) { m.uiCall(func() { m.setStatus(s) }) }
 
-func versionString() string { return "1.0.1" }
+func versionString() string { return "1.0.2" }
 
 // ---------------------------------------------------------------- containers
 

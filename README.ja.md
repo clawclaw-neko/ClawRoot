@@ -27,13 +27,14 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **バックグラウンド維持** — 設定画面でバッテリー最適化の状態を確認し、無視権限を要求できます。
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
 - **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。MSYS2 は WSL なしでネイティブ実行でき、他の Linux ディストリビューションは WSL で実行します。
-- **Docker 環境** — Android 版は Docker CLI / リモートホストの手順と Podroid のローカル VM 入口を提供し、Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
+- **Docker 環境** — Android 版には Podroid / QEMU のローカル Docker VM を組み込みました（初回は約 310 MB をダウンロード。リモート Docker の手順も利用可能）。Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
 - **ネットワーク診断** — `clawroot netcheck` と Android / Windows / Web の設定画面で DNS とミラーへの到達性を確認し、実際のエラーを表示します。
+- **高速起動** — Android では起動時にメイン画面を直接表示し、全画面の起動スプラッシュは表示しません。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ
 
-[Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.1-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
+[Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.2-arm64.apk`（arm64）をダウンロードしてインストールします。初回起動で同梱ランタイムを展開し、共有ドライブを準備します。
 
 ### 権限
 
@@ -73,7 +74,7 @@ pkg install golang proot xz
 
 Windows 版には 2 つの実行環境があります。**MSYS2** は WSL も PRoot も使わずネイティブに動作し、**WSL** は Debian、Ubuntu、Alpine、Arch、Fedora などのディストリビューションをインポートします。MSYS2 以外を使う場合は、管理者 PowerShell で `wsl --install` を実行して Windows を再起動してください（Windows 10 2004 以降 / Windows 11、WSL 2 推奨）。
 
-1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.1-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.1-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
+1. [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) から `ClawRoot-1.0.2-<arch>-setup.exe`（amd64 / arm64 / 386）をインストールするか、`clawroot-1.0.2-windows-<arch>.zip` を展開して `clawroot-gui.exe` を実行します。
 2. インストーラーは既定で `%LOCALAPPDATA%\Programs\ClawRoot` を使い、スタート メニューのショートカット作成、ユーザー PATH への追加、「アプリと機能」へのアンインストール登録を行います。
 3. 初回起動後、「インストール」ページで **MSYS2** を選ぶとネイティブに導入できます。Debian、Ubuntu、Alpine、Arch、Fedora などを選ぶと、ClawRoot が LXC イメージをダウンロードして `wsl --import` で `ClawRoot-<コンテナー>` という WSL ディストリビューションとしてインポートします。
 4. 「コンテナー」ページでは端末を開く、ファイルを閲覧する、削除するといった操作ができます。WSL コンテナーのファイルは `\\wsl$\<ディストリビューション>\` で参照されます。ツールボックスは apt / apk / pacman / dnf / zypper / xbps を検出し、定番コマンド、sudo ユーザー、root 名変更、タイムゾーン、掃除、フォント、デスクトップ VNC などを提供します。

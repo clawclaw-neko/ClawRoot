@@ -42,11 +42,13 @@ import io.clawroot.app.term.TerminalSession;
 public class TerminalActivity extends Activity implements TerminalView.InputListener, TerminalView.InputSink {
 
     public static final String EXTRA_NAME = "name";
+    public static final String VM_NAME = "__clawroot_vm__";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final List<TextView> keyChips = new ArrayList<TextView>();
 
     private String container;
+    private boolean isVm;
     private TerminalView terminalView;
     private TerminalEmulator emulator;
     private TerminalSession session;
@@ -69,6 +71,7 @@ public class TerminalActivity extends Activity implements TerminalView.InputList
         if (container == null) {
             container = "";
         }
+        isVm = VM_NAME.equals(container);
         buildUi();
         TerminalLog.log(this, "screen open " + container);
         readyAndConnect();
@@ -110,7 +113,7 @@ public class TerminalActivity extends Activity implements TerminalView.InputList
             header.addView(distroIcon, iconParams);
         }
         LinearLayout titles = Ui.column(this);
-        TextView title = Ui.text(this, container, 15, Ui.INK, true);
+        TextView title = Ui.text(this, isVm ? "Docker VM" : container, 15, Ui.INK, true);
         statusView = Ui.text(this, "准备中…", 11, Ui.WARN, false);
         titles.addView(title);
         titles.addView(statusView);
@@ -127,7 +130,9 @@ public class TerminalActivity extends Activity implements TerminalView.InputList
                 ToolsSheet.open(TerminalActivity.this, container);
             }
         });
-        header.addView(toolbox);
+        if (!isVm) {
+            header.addView(toolbox);
+        }
 
         TextView keyboard = Ui.icon(this, "⌨", Ui.MUTED);
         keyboard.setPadding(Ui.dp(this, 10), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4));
@@ -272,6 +277,11 @@ public class TerminalActivity extends Activity implements TerminalView.InputList
     }
 
     private void readyAndConnect() {
+        if (isVm) {
+            hideError();
+            startSession();
+            return;
+        }
         setStatus("检查容器…", Ui.WARN);
         App.get().ready(container, new Api.Callback() {
             @Override

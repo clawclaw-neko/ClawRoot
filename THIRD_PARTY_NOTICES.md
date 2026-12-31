@@ -25,3 +25,7 @@ The web terminal uses `xterm.js` (MIT). Source: xtermjs/xterm.js.
 ## Go module
 
 `github.com/ulikunitz/xz` (BSD-3-Clause) for XZ decompression.
+
+## Podroid VM resources
+
+The Android app can download the Podroid v1.3.0 release APK at runtime and use its QEMU binary, Linux kernel, initramfs, Alpine rootfs and QEMU support files. Podroid is distributed under the GNU General Public License version 2; QEMU and the Linux kernel are GPL-2.0; Alpine and its packages carry their own licenses. Source: https://github.com/ExTV/Podroid. The VM files are not bundled in the ClawRoot APK; they are downloaded on the user's device and verified with SHA-256 before use. ClawRoot's VM launcher and integration code are implemented independently.

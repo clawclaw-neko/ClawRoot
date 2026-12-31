@@ -1,6 +1,6 @@
 # Android app
 
-ClawRoot for Android is a native Java application that drives the same Go engine as the CLI. Install `ClawRoot-1.0.1-arm64.apk` from the GitHub releases page (arm64).
+ClawRoot for Android is a native Java application that drives the same Go engine as the CLI. Install `ClawRoot-1.0.2-arm64.apk` from the GitHub releases page (arm64).
 
 ## What you get
 
@@ -11,6 +11,8 @@ ClawRoot for Android is a native Java application that drives the same Go engine
 - Shared drive that opens in the system file manager.
 - Light, dark and system themes, implemented with a custom palette — no blur, no glass, no frosted cards.
 - A newly designed app icon and a motion system built from scale, fade and slide.
+- Built-in Docker tab: download Podroid v1.3.0's QEMU/Alpine runtime on first use, start a local Docker VM, and use Docker from the built-in terminal.
+- No full-screen boot splash: the main UI appears immediately while the engine starts.
 
 ## Shared drive
 

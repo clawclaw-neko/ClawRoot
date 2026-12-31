@@ -63,7 +63,6 @@ public class MainActivity extends Activity {
     private FilesPane filesPane;
     private DockerPane dockerPane;
     private SettingsPane settingsPane;
-    private View bootView;
 
     private boolean engineReady;
     private boolean dataLoaded;
@@ -94,7 +93,6 @@ public class MainActivity extends Activity {
             buildUi();
             requestNotificationPermission();
             startEngineService();
-            bootView.setVisibility(View.VISIBLE);
             checkPreviousCrash();
             checkEngine(0);
         } catch (Throwable t) {
@@ -256,9 +254,6 @@ public class MainActivity extends Activity {
         content.addView(dockerPane.view(), fill);
         content.addView(settingsPane.view(), fill);
 
-        bootView = buildBootView();
-        content.addView(bootView, fill);
-
         // ---------------------------------------------------------- nav dock
         navBar = Ui.row(this);
         navBar.setBackground(Ui.rounded(this, Ui.CARD, Ui.LINE, 26));
@@ -331,25 +326,6 @@ public class MainActivity extends Activity {
         }, "clawroot-bg-apply").start();
     }
 
-    private View buildBootView() {
-        LinearLayout box = Ui.column(this);
-        box.setGravity(Gravity.CENTER);
-        ImageView bootIcon = new ImageView(this);
-        bootIcon.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(
-                Ui.dp(this, 84), Ui.dp(this, 84));
-        iconParams.bottomMargin = Ui.dp(this, 16);
-        box.addView(bootIcon, iconParams);
-        TextView title = Ui.text(this, "正在准备容器引擎", 16, Ui.INK, true);
-        title.setGravity(Gravity.CENTER);
-        TextView detail = Ui.text(this, "首次启动会释放内置运行时，请稍候…", 12, Ui.MUTED, false);
-        detail.setGravity(Gravity.CENTER);
-        box.addView(title);
-        box.addView(Ui.spacer(this, 6));
-        box.addView(detail);
-        return box;
-    }
-
     private void requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
@@ -405,7 +381,6 @@ public class MainActivity extends Activity {
     private void onEngineReady(org.json.JSONObject ping) {
         engineReady = true;
         App.get().ping = ping;
-        bootView.setVisibility(View.GONE);
         statusText.setText("● 在线");
         statusText.setTextColor(Ui.GOOD);
         statusBanner.setVisibility(View.GONE);
@@ -419,9 +394,6 @@ public class MainActivity extends Activity {
 
     private void onEngineFailed(String error) {
         engineReady = false;
-        if (bootView != null) {
-            bootView.setVisibility(View.GONE);
-        }
         statusText.setText("● 离线");
         statusText.setTextColor(Ui.BAD);
         statusBanner.setVisibility(View.VISIBLE);
@@ -613,6 +585,9 @@ public class MainActivity extends Activity {
 
     public void showTab(int tab) {
         currentTab = tab;
+        if (tab == TAB_DOCKER && dockerPane != null) {
+            dockerPane.refresh();
+        }
         View[] views = {containersPane == null ? null : containersPane.view(),
                 installPane == null ? null : installPane.view(),
                 filesPane == null ? null : filesPane.view(),

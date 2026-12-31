@@ -6,11 +6,11 @@ package docker
 // Android app, and returns the remote Docker guide.
 func Detect() Status {
 	g := guide()
-	g = append(g, "如果要在手机上本地运行 Docker，可参考 Podroid：这是一个独立的 QEMU/UML Alpine 虚拟机应用，预装 Docker、Podman 和 LXC（GPLv2）。https://github.com/ExTV/Podroid")
+	g = append(g, "如果要在手机上本地运行 Docker，请在 Android 应用的 Docker 页准备并启动内置 Podroid/QEMU 虚拟机（首次下载约 310 MB，含 Docker、Podman 和 LXC）。")
 	return Status{
 		Platform:  "android",
 		Supported: false,
-		Message:   "普通 Android / Termux 应用无法运行 Docker 引擎",
+		Message:   "Android 应用可在 Docker 页启动 Podroid/QEMU 本地 VM；CLI 使用远程 Docker 指引",
 		Guide:     g,
 	}
 }

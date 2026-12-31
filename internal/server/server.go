@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
@@ -23,9 +24,10 @@ import (
 	"clawroot/internal/netcheck"
 	"clawroot/internal/pty"
 	"clawroot/internal/util"
+	"clawroot/internal/vm"
 )
 
-const Version = "1.0.1"
+const Version = "1.0.2"
 
 type Job struct {
 	ID      string   `json:"id"`
@@ -284,6 +286,10 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("/api/netcheck", s.auth(func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, 200, netcheck.Run())
 	}))
+	mux.HandleFunc("/api/vm", s.auth(s.handleVM))
+	mux.HandleFunc("/api/vm/install", s.auth(s.handleVMInstall))
+	mux.HandleFunc("/api/vm/start", s.auth(s.handleVMStart))
+	mux.HandleFunc("/api/vm/stop", s.auth(s.handleVMStop))
 	mux.HandleFunc("/ws/terminal", s.authTerminal)
 	mux.Handle("/", staticHandler())
 }
@@ -642,13 +648,17 @@ func (s *Server) authTerminal(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	name := r.URL.Query().Get("name")
+	cols := uint16(parseUint(r.URL.Query().Get("cols"), 100))
+	rows := uint16(parseUint(r.URL.Query().Get("rows"), 30))
+	if name == vm.TerminalName {
+		s.serveVMTerminal(w, r, cols, rows)
+		return
+	}
 	c, err := container.Load(name)
 	if err != nil {
 		writeJSON(w, 404, map[string]any{"error": err.Error()})
 		return
 	}
-	cols := uint16(parseUint(r.URL.Query().Get("cols"), 100))
-	rows := uint16(parseUint(r.URL.Query().Get("rows"), 30))
 	cmd, err := c.Command(container.RunOptions{KillOnExit: true})
 	if err != nil {
 		writeJSON(w, 500, map[string]any{"error": err.Error()})
@@ -668,6 +678,41 @@ func (s *Server) authTerminal(w http.ResponseWriter, r *http.Request) {
 	data, _ := json.Marshal(sess)
 	util.EnsureDir(container.SessionsDir())
 	os.WriteFile(filepath.Join(container.SessionsDir(), c.Name+".json"), data, 0o600)
+	s.streamTerminal(w, r, t)
+	os.Remove(filepath.Join(container.SessionsDir(), c.Name+".json"))
+}
+
+func (s *Server) serveVMTerminal(w http.ResponseWriter, r *http.Request, cols, rows uint16) {
+	if !vm.TerminalReady() {
+		writeJSON(w, 409, map[string]any{"error": "Docker VM 尚未启动或尚未就绪"})
+		return
+	}
+	bridge, terminalSock, ctrlSock, err := vm.Bridge()
+	if err != nil {
+		writeJSON(w, 409, map[string]any{"error": err.Error()})
+		return
+	}
+	cmd := exec.Command(bridge, terminalSock, ctrlSock)
+	cmd.Dir = filepath.Dir(filepath.Dir(bridge))
+	cmd.Env = vm.EnvWith(map[string]string{
+		"LD_LIBRARY_PATH": filepath.Dir(bridge),
+		"TERM":            "xterm-256color",
+	})
+	t, err := pty.Open()
+	if err != nil {
+		writeJSON(w, 500, map[string]any{"error": err.Error()})
+		return
+	}
+	if err := pty.Start(cmd, t, cols, rows); err != nil {
+		t.Close()
+		writeJSON(w, 500, map[string]any{"error": err.Error()})
+		return
+	}
+	time.AfterFunc(700*time.Millisecond, func() { _, _ = t.Write([]byte("\r")) })
+	s.streamTerminal(w, r, t)
+}
+
+func (s *Server) streamTerminal(w http.ResponseWriter, r *http.Request, t *pty.PTY) {
 	ws, err := upgrade(w, r)
 	if err != nil {
 		t.Kill()
@@ -721,9 +766,7 @@ func (s *Server) authTerminal(w http.ResponseWriter, r *http.Request) {
 	t.Kill()
 	t.Close()
 	ws.Close()
-	os.Remove(filepath.Join(container.SessionsDir(), c.Name+".json"))
 }
-
 func parseUint(s string, def int) int {
 	if s == "" {
 		return def

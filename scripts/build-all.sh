@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="${VERSION:-1.0.1}"
+VERSION="${VERSION:-1.0.2}"
 OUT="$ROOT/dist/$VERSION"
 BUILD="$ROOT/build/$VERSION"
 LINUX_TARGETS="${LINUX_TARGETS:-amd64 arm64 arm 386 riscv64 loong64}"

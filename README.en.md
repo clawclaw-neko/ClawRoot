@@ -27,13 +27,14 @@ A proot container manager for Android and Termux, rewritten around a Go engine (
 - **Keep-alive**: the settings page shows the battery-optimisation state and requests the ignore-battery-optimisation permission so the engine is not killed.
 - **Toolbox**: sudo user, root rename, common tools, mirrors, XFCE + VNC desktop, timezone, hostname, cleanup, locale and backup — all kept.
 - **Windows desktop build**: a native Win32 GUI plus setup installer; MSYS2 runs natively without WSL, while other Linux distributions run through WSL.
-- **Docker environment**: the Android app provides Docker CLI / remote-host guidance and a Podroid local-VM entry; the Linux build installs host Docker Engine; the Windows build offers WSL Docker Engine and Docker Desktop entries.
+- **Docker environment**: the Android app embeds a Podroid / QEMU local Docker VM (downloads about 310 MB on first use, with remote Docker guidance still available); the Linux build installs host Docker Engine; the Windows build offers WSL Docker Engine and Docker Desktop entries.
 - **Network diagnostics**: `clawroot netcheck` and the Android, Windows and web settings pages check DNS and mirror reachability and show the actual error.
+- **Fast startup**: the Android app opens straight into the main UI; the full-screen boot splash is gone.
 - **New icon**: an adaptive vector icon with a claw mark and a terminal prompt over an ember-to-ink gradient.
 
 ## Android app
 
-Download `ClawRoot-1.0.1-arm64.apk` (arm64) from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases). The first launch extracts the bundled runtime and prepares the shared drive.
+Download `ClawRoot-1.0.2-arm64.apk` (arm64) from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases). The first launch extracts the bundled runtime and prepares the shared drive.
 
 ### Permissions
 
@@ -73,7 +74,7 @@ pkg install golang proot xz
 
 The Windows build has two runtimes: **MSYS2** runs natively as a POSIX environment (no WSL, no proot), while **WSL** imports Debian, Ubuntu, Alpine, Arch, Fedora and the other distributions. To use a non-MSYS2 distribution, run `wsl --install` in an elevated PowerShell and reboot first (Windows 10 2004+ / Windows 11; WSL 2 recommended).
 
-1. Download `ClawRoot-1.0.1-<arch>-setup.exe` from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.1-windows-<arch>.zip` and run `clawroot-gui.exe`.
+1. Download `ClawRoot-1.0.2-<arch>-setup.exe` from [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) (amd64, arm64 or 386), or unzip `clawroot-1.0.2-windows-<arch>.zip` and run `clawroot-gui.exe`.
 2. The installer uses `%LOCALAPPDATA%\Programs\ClawRoot` by default, creates a Start Menu shortcut, adds the directory to the user PATH and registers an uninstall entry in Apps & Features.
 3. On first launch choose **MSYS2** for the native runtime, or choose Debian, Ubuntu, Alpine, Arch, Fedora, etc.; ClawRoot downloads the LXC image and imports it with `wsl --import` as a WSL distribution named `ClawRoot-<container>`.
 4. The Containers page opens terminals, browses files and removes containers; WSL containers are accessible through `\\wsl$\<distro>\`. The toolbox detects apt / apk / pacman / dnf / zypper / xbps and provides common commands, sudo users, root rename, timezone, cleanup, fonts and the desktop VNC setup.

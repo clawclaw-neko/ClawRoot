@@ -27,13 +27,14 @@
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
 - **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
 - **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序；MSYS2 无需 WSL 即可运行，其他 Linux 发行版通过 WSL 安装。
-- **Docker 环境**：Android 端提供 Docker CLI / 远程主机指引与 Podroid 本地 VM 入口；Linux 端可安装宿主 Docker Engine；Windows 端支持 WSL Docker Engine 与 Docker Desktop 安装入口。
+- **Docker 环境**：Android 端内置 Podroid / QEMU 本地 Docker VM（首次使用下载约 310 MB，同时保留远程 Docker 指引）；Linux 端可安装宿主 Docker Engine；Windows 端支持 WSL Docker Engine 与 Docker Desktop 安装入口。
 - **网络诊断**：`clawroot netcheck`、Android / Windows / 网页设置页可检查 DNS 与镜像站连通性，并显示具体错误。
+- **快速启动**：Android 启动时直接进入主界面，不再显示全屏启动页。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用
 
-从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.1-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
+从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.2-arm64.apk`（arm64）并安装。首次启动会释放内置运行时并准备共享盘。
 
 ### 权限说明
 
@@ -73,7 +74,7 @@ pkg install golang proot xz
 
 Windows 版有两条运行路径：**MSYS2** 作为原生 POSIX 运行时（不需要 WSL，也不是 proot），以及 **WSL** 导入 Debian、Ubuntu、Alpine、Arch、Fedora 等其他发行版。使用非 MSYS2 发行版前，请先在管理员 PowerShell 中运行 `wsl --install` 并重启 Windows（Windows 10 2004+ / Windows 11，建议 WSL 2）。
 
-1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.1-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.1-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
+1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.2-<arch>-setup.exe` 安装（支持 amd64 / arm64 / 386），或解压 `clawroot-1.0.2-windows-<arch>.zip` 后直接运行 `clawroot-gui.exe`。
 2. 安装程序默认使用 `%LOCALAPPDATA%\Programs\ClawRoot`，会创建开始菜单快捷方式、加入用户 PATH，并在「应用和功能」中注册卸载项。
 3. 首次启动后在「安装」页选择 **MSYS2** 可直接安装；选择 Debian、Ubuntu、Alpine、Arch、Fedora 等发行版时，ClawRoot 会下载 LXC 镜像并通过 `wsl --import` 导入为 WSL 发行版（`ClawRoot-<容器名>`）。
 4. 「容器」页支持打开终端、浏览文件和删除；工具箱会自动识别 apt / apk / pacman / dnf / zypper / xbps，提供常用命令、sudo 用户、修改 root 用户名、时区、清理、字体和桌面 VNC 等操作。WSL 容器可通过 `\\wsl$\<发行版>\` 访问文件。

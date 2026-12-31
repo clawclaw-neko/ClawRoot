@@ -14,7 +14,7 @@ wsl --install
 建议使用 WSL 2，它需要固件支持虚拟化。
 ## 安装
 
-1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.1-<arch>-setup.exe`（amd64 / arm64 / 386）安装，或解压 `clawroot-1.0.1-windows-<arch>.zip` 后运行 `clawroot-gui.exe`。
+1. 从 [Releases](https://github.com/clawclaw-neko/ClawRoot/releases) 下载 `ClawRoot-1.0.2-<arch>-setup.exe`（amd64 / arm64 / 386）安装，或解压 `clawroot-1.0.2-windows-<arch>.zip` 后运行 `clawroot-gui.exe`。
 2. 安装程序默认使用 `%LOCALAPPDATA%\Programs\ClawRoot`，会创建开始菜单快捷方式、把目录加入用户 PATH，并在「应用和功能」中注册卸载项。
 
 ## 选择发行版

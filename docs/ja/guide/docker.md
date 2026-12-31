@@ -1,15 +1,23 @@
 # Docker 環境
 
-ClawRoot は Android アプリ、Linux の Web UI、Windows GUI のすべてに Docker セクションを用意しています。Android アプリの通常の proot 環境では Docker daemon を実行できませんが、Linux と Windows では Docker Engine または Docker Desktop をインストールできます。
+ClawRoot は Android アプリ、Linux の Web UI、Windows GUI のすべてに Docker セクションを用意しています。Android アプリは Podroid/QEMU VM でローカル Docker を実行し、Linux と Windows は Docker Engine または Docker Desktop を使用します。
 
 ## Android と Termux
 
-Android アプリは proot を使うため、Docker daemon に必要なカーネルの namespace と cgroup 権限を提供できません。アプリの Docker タブはその制限を明示し、ローカル daemon をインストールするふりをせず、Docker CLI / リモートホストの手順を表示します。
+通常の proot コンテナは Docker デーモンに必要なカーネルの namespace と cgroup 権限を提供できません。そのため ClawRoot の Android アプリはローカルの QEMU 仮想マシンで Docker を実行します。VM リソースは Podroid v1.3.0 の QEMU、カーネル、initramfs、Alpine rootfs（Docker、Podman、LXC を含む）で、ClawRoot APK には含めません。初回利用時に Podroid Release から約 310 MB をダウンロードし、SHA-256 を検証します。
 
-1. Linux または Windows のホストに Docker Engine または Docker Desktop をインストールします。
-2. リモート Docker アクセスを有効にするか SSH トンネルを使います。`2375` ポートをインターネットに公開しないでください。
-3. ClawRoot の Linux コンテナー内に Docker CLI を入れ、そのホストへ接続します。
-4. `docker ps` で確認します。
+1. Android アプリの Docker タブで「VM リソースを準備」をタップします。
+2. ダウンロードと展開が終わったら「VM を起動」をタップします。初回起動では 2 GB のスパースディスクを初期化するため、数分かかることがあります。
+3. VM の準備ができたら「Docker ターミナルを開く」をタップし、`root` / `podroid` でログインして `docker ps` を実行します。
+4. Linux や Windows ホスト上の Docker に接続するリモート Docker の手順も引き続き利用できます。
+
+```bash
+# Android VM のターミナル内
+docker ps
+docker run --rm alpine echo "hello from the VM"
+```
+
+リモート Docker に接続する場合：
 
 ```bash
 # Debian / Ubuntu コンテナーで CLI をインストール（daemon は proot 内では動きません）
@@ -18,15 +26,13 @@ apt-get update && apt-get install -y docker.io
 # 一時的な TCP 接続（信頼できる LAN または TLS トンネルでのみ使用）
 export DOCKER_HOST=tcp://192.168.1.20:2375
 docker ps
-```
 
-```bash
 # より安全な SSH トンネル
 ssh -L 2375:localhost:2375 user@host
 docker -H tcp://127.0.0.1:2375 ps
 ```
 
-スマートフォン上でローカルに Docker を動かす場合は、Android アプリの Docker タブから [Podroid](https://github.com/ExTV/Podroid) にもアクセスできます。Podroid は別プロジェクトの GPLv2 アプリで、QEMU/UML の Alpine VM 上に Docker、Podman、LXC を同梱しています。ClawRoot は Podroid やその VM イメージを内蔵していません。
+Podroid は別プロジェクトの GPLv2 ソフトウェアです。VM リソースには QEMU、Linux カーネル（GPLv2）、および独自のライセンスを持つ Alpine パッケージが含まれます。ClawRoot の VM ランチャーは独自実装です。
 
 ```bash
 clawroot docker status

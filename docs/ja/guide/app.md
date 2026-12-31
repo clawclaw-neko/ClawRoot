@@ -1,6 +1,6 @@
 # Android アプリ
 
-ClawRoot の Android 版はネイティブ Java アプリで、CLI と同じ Go エンジンを使います。GitHub Releases から `ClawRoot-1.0.1-arm64.apk`（arm64）を取得してインストールします。
+ClawRoot の Android 版はネイティブ Java アプリで、CLI と同じ Go エンジンを使います。GitHub Releases から `ClawRoot-1.0.2-arm64.apk`（arm64）を取得してインストールします。
 
 ## 機能
 
@@ -11,6 +11,8 @@ ClawRoot の Android 版はネイティブ Java アプリで、CLI と同じ Go 
 - 共有ドライブ: システムのファイルマネージャーから開けます。
 - ライト／ダーク／システム追従のテーマ。ぼかしもガラスもない独自パレット。
 - 新しいアプリアイコンと、拡大縮小・フェード・スライドの動き。
+- Docker タブを内蔵：初回は Podroid v1.3.0 の QEMU/Alpine リソースをダウンロードし、ローカル Docker VM を起動して内蔵ターミナルから Docker を利用できます。
+- 起動時にメイン画面を直接表示し、全画面の起動スプラッシュは表示しません。
 
 ## 共有ドライブ
 

@@ -211,7 +211,7 @@ func registerUninstall(dir string) {
 	}
 	defer k.Close()
 	_ = k.SetStringValue("DisplayName", appName)
-	_ = k.SetStringValue("DisplayVersion", "1.0.1")
+	_ = k.SetStringValue("DisplayVersion", "1.0.2")
 	_ = k.SetStringValue("Publisher", "clawclaw-neko")
 	_ = k.SetStringValue("InstallLocation", dir)
 	_ = k.SetStringValue("UninstallString", fmt.Sprintf(`powershell -NoProfile -ExecutionPolicy Bypass -File "%s"`, filepath.Join(dir, "uninstall.ps1")))

@@ -1,6 +1,6 @@
 # Android 應用
 
-ClawRoot 安卓端是原生 Java 應用，和 CLI 共用同一個 Go 引擎。從 GitHub Releases 下載 `ClawRoot-1.0.1-arm64.apk`（arm64）安裝即可。
+ClawRoot 安卓端是原生 Java 應用，和 CLI 共用同一個 Go 引擎。從 GitHub Releases 下載 `ClawRoot-1.0.2-arm64.apk`（arm64）安裝即可。
 
 ## 功能一覽
 
@@ -11,6 +11,8 @@ ClawRoot 安卓端是原生 Java 應用，和 CLI 共用同一個 Go 引擎。�
 - 共享盤：可在系統檔案管理器中直接開啟。
 - 淺色、深色和跟隨系統三種主題，使用自繪調色盤——沒有模糊、沒有毛玻璃。
 - 全新設計的應用圖示，以及由縮放、淡入、滑動組成的動效系統。
+- 內建 Docker 頁：首次使用下載 Podroid v1.3.0 的 QEMU/Alpine 資源，啟動本機 Docker VM，並透過內建終端使用 Docker。
+- 啟動時直接進入主畫面，不再顯示全螢幕啟動頁。
 
 ## 共享盤
 

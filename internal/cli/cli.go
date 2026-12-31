@@ -8,7 +8,7 @@ import (
 	"clawroot/internal/i18n"
 )
 
-const Version = "1.0.1"
+const Version = "1.0.2"
 
 var commands = map[string]func([]string) int{
 	"help":        cmdHelp,

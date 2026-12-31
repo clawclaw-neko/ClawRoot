@@ -1,15 +1,23 @@
 # Docker environment
 
-ClawRoot provides a Docker section in the Android app, the Linux web UI and the Windows GUI. The Android app cannot run a Docker daemon in its normal proot environment, while Linux and Windows can install a real Docker Engine or Docker Desktop.
+ClawRoot provides a Docker section in the Android app, the Linux web UI and the Windows GUI. The Android app uses a Podroid/QEMU VM for local Docker; Linux and Windows use Docker Engine or Docker Desktop.
 
 ## Android and Termux
 
-The Android app uses proot, which does not provide the kernel namespace and cgroup permissions required by a Docker daemon. The Docker tab in the app explains this and shows the remote-host guide instead of pretending to install a local daemon.
+Ordinary proot containers cannot provide the kernel namespace and cgroup permissions a Docker daemon needs. ClawRoot's Android app therefore runs Docker in a local QEMU VM. The VM resources are Podroid v1.3.0's QEMU, kernel, initramfs and Alpine rootfs (Docker, Podman and LXC included). They are not included in the ClawRoot APK; on first use the app downloads them (about 310 MB) from Podroid's release and verifies the SHA-256.
 
-1. Install Docker Engine or Docker Desktop on a Linux or Windows host.
-2. Enable remote Docker access or create an SSH tunnel. Never expose port `2375` directly to the public internet.
-3. Install a Docker CLI inside a ClawRoot Linux container and point it at the host.
-4. Verify with `docker ps`.
+1. Open the Docker tab in the Android app and tap **准备 VM 资源**.
+2. Wait for the download and extraction, then tap **启动 VM**. The first boot initializes a 2 GB sparse VM disk and can take a few minutes.
+3. Once the VM is ready, tap **打开 Docker 终端**. Log in with `root` / `podroid` and run `docker ps`.
+4. The app still keeps the remote-Docker guide for connecting to Docker on a Linux or Windows host.
+
+```bash
+# Inside the Android VM console
+docker ps
+docker run --rm alpine echo "hello from the VM"
+```
+
+For remote Docker on a Linux or Windows host:
 
 ```bash
 # Debian / Ubuntu container: install the CLI (the daemon will not run inside proot)
@@ -18,15 +26,13 @@ apt-get update && apt-get install -y docker.io
 # Temporary TCP connection (use a trusted LAN or a TLS tunnel)
 export DOCKER_HOST=tcp://192.168.1.20:2375
 docker ps
-```
 
-```bash
 # Safer SSH tunnel
 ssh -L 2375:localhost:2375 user@host
 docker -H tcp://127.0.0.1:2375 ps
 ```
 
-For local Docker on the phone, the Android app's Docker tab also links to [Podroid](https://github.com/ExTV/Podroid). Podroid is a separate GPLv2 app that runs a QEMU/UML Alpine VM with Docker, Podman and LXC preinstalled. ClawRoot does not bundle Podroid or its VM image.
+Podroid is a separate GPLv2 project; its VM resources include QEMU and the Linux kernel (GPLv2) and Alpine packages with their own licenses. ClawRoot's VM launcher is implemented independently.
 
 ```bash
 clawroot docker status
