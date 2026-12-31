@@ -22,6 +22,11 @@ Run `clawroot <command> --help` or `clawroot help` for the built-in summary.
 | `drive list` / `drive eject <name>` | Drive status/cleanup |
 | `startup <name> [--edit]` | Startup script |
 | `serve [--port N] [--token T]` | Local HTTP API |
+| `docker status [--json]` | Docker environment status |
+| `docker install` | Install Docker Engine on a Linux host |
+| `docker env [name]` / `docker wsl <container>` | Windows WSL Docker environment |
+| `docker desktop` | Download and launch Docker Desktop (Windows) |
+| `docker guide` | Remote Docker access guide |
 | `doctor [--json]` | Environment diagnostics |
 | `completions bash` | Shell completion |
 

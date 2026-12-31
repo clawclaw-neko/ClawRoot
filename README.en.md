@@ -117,6 +117,9 @@ clawroot install debian --mirror tuna
 | `drive list` / `drive eject <name>` | Inspect/remove shared-drive mirrors |
 | `startup <name> --edit` | Edit the container startup script |
 | `serve [--port N] [--token T]` | Local API and web UI |
+| `docker status` / `docker install` | Docker status / host install (Linux) |
+| `docker env [name]` / `docker wsl <container>` | Windows WSL Docker environment |
+| `docker desktop` | Download and launch Docker Desktop (Windows) |
 | `doctor` | Environment diagnostics |
 
 The full multilingual documentation lives at the [docs site](https://clawclaw-neko.github.io/ClawRoot/) (English / 简体中文 / 繁體中文 / 日本語); local builds are covered in [docs/development/build.md](docs/development/build.md).

@@ -22,6 +22,11 @@
 | `drive list` / `drive eject <name>` | 共享盤狀態/清理 |
 | `startup <name> [--edit]` | 啟動檔案 |
 | `serve [--port N] [--token T]` | 本地 HTTP API |
+| `docker status [--json]` | Docker 環境狀態 |
+| `docker install` | 在 Linux 主機安裝 Docker Engine |
+| `docker env [name]` / `docker wsl <container>` | Windows WSL Docker 環境 |
+| `docker desktop` | 下載並啟動 Docker Desktop 安裝程式（Windows） |
+| `docker guide` | 遠端 Docker 存取指引 |
 | `doctor [--json]` | 環境診斷 |
 | `completions bash` | Shell 補全 |
 

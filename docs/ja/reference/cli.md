@@ -22,6 +22,11 @@
 | `drive list` / `drive eject <name>` | 共有ドライブの状態／解除 |
 | `startup <name> [--edit]` | 起動スクリプト |
 | `serve [--port N] [--token T]` | ローカル HTTP API |
+| `docker status [--json]` | Docker 環境の状態 |
+| `docker install` | Linux ホストに Docker Engine をインストール |
+| `docker env [name]` / `docker wsl <container>` | Windows の WSL Docker 環境 |
+| `docker desktop` | Docker Desktop インストーラーのダウンロードと起動（Windows） |
+| `docker guide` | リモート Docker アクセスの手順 |
 | `doctor [--json]` | 環境診断 |
 | `completions bash` | シェル補完 |
 

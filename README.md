@@ -117,6 +117,9 @@ clawroot install debian --mirror tuna
 | `drive list` / `drive eject <name>` | 查看/移除共享盘镜像 |
 | `startup <name> --edit` | 编辑容器启动文件 |
 | `serve [--port N] [--token T]` | 启动本地 API 与网页界面 |
+| `docker status` / `docker install` | 查看 Docker 环境 / 在 Linux 宿主机安装 |
+| `docker env [name]` / `docker wsl <container>` | Windows WSL Docker 环境 |
+| `docker desktop` | 下载并启动 Docker Desktop 安装器（Windows） |
 | `doctor` | 环境自检 |
 
 完整的多语言文档在 [文档站](https://clawclaw-neko.github.io/ClawRoot/)（English / 简体中文 / 繁體中文 / 日本語）；本地构建见 [docs/development/build.md](docs/development/build.md)。

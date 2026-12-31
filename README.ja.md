@@ -114,6 +114,9 @@ clawroot install debian --mirror tuna
 | `drive list` / `drive eject <name>` | 共有ドライブの状態／解除 |
 | `startup <name> --edit` | 起動スクリプトの編集 |
 | `serve [--port N] [--token T]` | ローカル API と Web UI |
+| `docker status` / `docker install` | Docker 環境の確認 / Linux ホストへのインストール |
+| `docker env [name]` / `docker wsl <container>` | Windows の WSL Docker 環境 |
+| `docker desktop` | Docker Desktop インストーラーのダウンロードと起動 |
 | `doctor` | 環境診断 |
 
 多言語の完全なドキュメントは [ドキュメントサイト](https://clawclaw-neko.github.io/ClawRoot/) にあります（English / 简体中文 / 繁體中文 / 日本語）。

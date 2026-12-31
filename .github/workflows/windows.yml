@@ -120,6 +120,8 @@ jobs:
           & .\build\win\clawroot.exe version
           if ($LASTEXITCODE -ne 0) { throw "CLI smoke test failed" }
           & .\build\win\clawroot.exe distros | Select-Object -First 8
+          & .\build\win\clawroot.exe docker status
+          if ($LASTEXITCODE -ne 0) { throw "Docker status smoke test failed" }
 
       - name: Smoke test GUI and setup window creation
         shell: pwsh

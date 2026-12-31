@@ -152,7 +152,9 @@ async function boot() {
   await Promise.all([loadConfig(), loadDistros(), loadContainers()]);
   loadDrive();
   const q = new URLSearchParams(location.search);
-  if (q.get('view') === 'terminal') openTerminal(q.get('name') || '');
+  const initialView = q.get('view') || '';
+  if (initialView === 'terminal') openTerminal(q.get('name') || '');
+  else if (initialView && qs('#view-' + initialView)) showView(initialView);
 }
 
 async function loadConfig() {
