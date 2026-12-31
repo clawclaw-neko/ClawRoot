@@ -27,6 +27,7 @@ Android と Termux 向けの proot コンテナー管理アプリです。Go の
 - **バックグラウンド維持** — 設定画面でバッテリー最適化の状態を確認し、無視権限を要求できます。
 - **ツールボックス** — sudo ユーザー、root 改名、定番ツール、ミラー、XFCE + VNC デスクトップ、タイムゾーン、ホスト名、掃除、ロケール、バックアップをすべて維持しています。
 - **Windows デスクトップ版** — ネイティブ Win32 GUI と setup インストーラー。MSYS2 は WSL なしでネイティブ実行でき、他の Linux ディストリビューションは WSL で実行します。
+- **Docker 環境** — Android 版は Docker CLI / リモートホストの手順を提供し、Linux 版はホストの Docker Engine をインストールでき、Windows 版は WSL Docker Engine と Docker Desktop の入口を提供します。
 - **新しいアイコン** — 爪痕と端末プロンプトを重ねたベクターのアダプティブアイコン。
 
 ## Android アプリ
@@ -76,6 +77,7 @@ Windows 版には 2 つの実行環境があります。**MSYS2** は WSL も PR
 3. 初回起動後、「インストール」ページで **MSYS2** を選ぶとネイティブに導入できます。Debian、Ubuntu、Alpine、Arch、Fedora などを選ぶと、ClawRoot が LXC イメージをダウンロードして `wsl --import` で `ClawRoot-<コンテナー>` という WSL ディストリビューションとしてインポートします。
 4. 「コンテナー」ページでは端末を開く、ファイルを閲覧する、削除するといった操作ができます。WSL コンテナーのファイルは `\\wsl$\<ディストリビューション>\` で参照されます。ツールボックスは apt / apk / pacman / dnf / zypper / xbps を検出し、定番コマンド、sudo ユーザー、root 名変更、タイムゾーン、掃除、フォント、デスクトップ VNC などを提供します。
 5. VNC デスクトップには `127.0.0.1:5901` で接続します。`clawroot.exe` は cmd / PowerShell 用の CLI で、GUI と同じエンジンを使います。
+6. 「Docker」ページでは Ubuntu Docker 環境の作成、既存の WSL コンテナーへの Docker Engine のインストール、Docker Desktop インストーラーのダウンロードと起動ができます。
 
 WSL コンテナーは現時点で整合性チェック／修復とバックアップに対応していません。署名のない setup は SmartScreen に止められる場合があります。「詳細情報 → このまま実行」を選ぶか ZIP 版を使ってください。GUI と setup は Windows GUI サブシステムと Common Controls 6 マニフェスト、ClawRoot アイコンを内蔵しています。
 

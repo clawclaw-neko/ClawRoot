@@ -60,6 +60,14 @@
     <div class="filelist" id="file-list"></div>
   </section>
 
+  <section class="view" id="view-docker" hidden>
+    <div class="section-head">
+      <h2>Docker 环境</h2>
+      <button class="ghost" id="btn-docker-refresh">刷新</button>
+    </div>
+    <div id="docker-content"></div>
+  </section>
+
   <section class="view" id="view-settings" hidden>
     <div class="section-head"><h2>设置</h2></div>
     <div class="card">
@@ -111,6 +119,7 @@
   <button class="tab on" data-goto="home"><span>▣</span>容器</button>
   <button class="tab" data-goto="install"><span>＋</span>安装</button>
   <button class="tab" data-goto="files"><span>▤</span>文件</button>
+  <button class="tab" data-goto="docker"><span>◈</span>Docker</button>
   <button class="tab" data-goto="settings"><span>⚙</span>设置</button>
 </nav>
 

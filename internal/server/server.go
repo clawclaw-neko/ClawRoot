@@ -19,6 +19,7 @@ import (
 	"clawroot/internal/catalog"
 	"clawroot/internal/config"
 	"clawroot/internal/container"
+	"clawroot/internal/docker"
 	"clawroot/internal/pty"
 	"clawroot/internal/util"
 )
@@ -275,8 +276,65 @@ func (s *Server) routes(mux *http.ServeMux) {
 			writeJSON(w, 200, s.config())
 		}
 	}))
+	mux.HandleFunc("/api/docker", s.auth(func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, 200, docker.Detect())
+	}))
+	mux.HandleFunc("/api/docker/install", s.auth(s.handleDockerInstall))
 	mux.HandleFunc("/ws/terminal", s.authTerminal)
 	mux.Handle("/", staticHandler())
+}
+
+func (s *Server) handleDockerInstall(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		writeJSON(w, 405, map[string]any{"error": "POST required"})
+		return
+	}
+	var req struct {
+		Target    string `json:"target"`
+		Container string `json:"container"`
+		Name      string `json:"name"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
+		writeJSON(w, 400, map[string]any{"error": err.Error()})
+		return
+	}
+	if req.Target == "" {
+		req.Target = "host"
+	}
+	var mu sync.Mutex
+	logs := make([]string, 0, 64)
+	logf := func(format string, args ...any) {
+		line := fmt.Sprintf(format, args...)
+		mu.Lock()
+		logs = append(logs, line)
+		if len(logs) > 200 {
+			logs = logs[len(logs)-200:]
+		}
+		mu.Unlock()
+	}
+	var err error
+	switch req.Target {
+	case "host":
+		err = docker.InstallHost(logf)
+	case "wsl":
+		err = docker.InstallWSL(req.Container, logf)
+	case "env":
+		err = docker.InstallWSLEnv(req.Name, logf)
+	case "desktop":
+		err = docker.InstallDesktop(logf)
+	default:
+		writeJSON(w, 400, map[string]any{"error": "unknown target: " + req.Target})
+		return
+	}
+	mu.Lock()
+	outLogs := append([]string{}, logs...)
+	mu.Unlock()
+	st := docker.Detect()
+	if err != nil {
+		writeJSON(w, 500, map[string]any{"error": err.Error(), "status": st, "logs": outLogs})
+		return
+	}
+	writeJSON(w, 200, map[string]any{"status": st, "logs": outLogs})
 }
 
 func (s *Server) handleInstall(w http.ResponseWriter, r *http.Request) {

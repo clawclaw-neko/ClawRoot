@@ -21,7 +21,7 @@ const stageLabel = (stage) => STAGE_LABELS[stage] || stage;
 const qs = (sel, root = document) => root.querySelector(sel);
 const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-let state = { config: null, containers: [], distros: [], providers: [], region: 'auto', info: null, files: { name: '', path: '/' } };
+let state = { config: null, containers: [], distros: [], providers: [], region: 'auto', info: null, docker: null, files: { name: '', path: '/' } };
 let token = new URLSearchParams(location.search).get('token') || LS.token();
 let term = null, fit = null, ws = null, tick = null;
 
@@ -59,7 +59,14 @@ function showView(name) {
   qsa('.view').forEach((v) => { v.hidden = v.id !== 'view-' + name; });
   qsa('.tab').forEach((t) => t.classList.toggle('on', t.dataset.goto === name));
   if (name === 'files') loadFiles(state.files.path);
+  if (name === 'docker') loadDocker();
   if (name === 'settings') renderSettings();
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
 }
 
 function fmtBytes(n) {
@@ -68,6 +75,66 @@ function fmtBytes(n) {
   let i = 0;
   while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
   return n.toFixed(n < 10 && i > 0 ? 1 : 0) + ' ' + u[i];
+}
+
+async function loadDocker() {
+  try {
+    state.docker = await api('/api/docker');
+  } catch (e) {
+    state.docker = { supported: false, message: e.message || '读取 Docker 状态失败', guide: [] };
+  }
+  renderDocker();
+}
+
+function renderDocker() {
+  const el = qs('#docker-content');
+  if (!el) return;
+  const d = state.docker;
+  if (!d) {
+    el.innerHTML = '<div class="card"><p class="hint">读取中…</p></div>';
+    return;
+  }
+  const guide = (d.guide || []).map((line) => `<p class="hint">${escapeHtml(line)}</p>`).join('');
+  if (!d.supported) {
+    el.innerHTML = `<div class="card"><h3>${escapeHtml(d.message || '当前平台不支持 Docker 环境安装')}</h3>${guide}</div>`;
+    return;
+  }
+  const status = [
+    `Docker CLI：${d.installed ? '已安装' : '未安装'}`,
+    `Docker daemon：${d.running ? '运行中' : '未运行'}`,
+    d.version ? `版本：${d.version}` : '',
+  ].filter(Boolean).map((line) => `<p class="hint">${escapeHtml(line)}</p>`).join('');
+  let action = '';
+  if (d.platform === 'linux') {
+    const note = d.needs_root ? '<p class="hint">安装需要 root 权限；如果当前不是 root，可使用 sudo clawroot docker install，或在有免密 sudo 的会话中重试。</p>' : '';
+    if (!d.running) {
+      action = `${note}<button class="primary" id="docker-install">安装 / 启动 Docker Engine</button>`;
+    } else if (d.needs_root) {
+      action = note;
+    }
+  } else if (d.platform === 'windows') {
+    action = '<p class="hint">Windows 请到 Windows GUI 的 Docker 页安装 WSL Docker Engine 或 Docker Desktop。</p>';
+  }
+  const message = d.message ? `<p class="hint">${escapeHtml(d.message)}</p>` : '';
+  el.innerHTML = `<div class="card"><h3>本机 Docker</h3>${status}${message}${action}</div>
+    <div class="card"><h3>远程 Docker 主机</h3>${guide}</div>`;
+  const btn = qs('#docker-install');
+  if (btn) {
+    btn.onclick = async () => {
+      btn.disabled = true;
+      btn.textContent = '安装中…';
+      try {
+        const r = await api('/api/docker/install', { method: 'POST', body: JSON.stringify({ target: 'host' }) });
+        state.docker = r.status;
+        renderDocker();
+        toast('Docker 环境已安装', 'ok');
+      } catch (e) {
+        toast(e.message, 'err');
+        btn.disabled = false;
+        btn.textContent = '安装 / 启动 Docker Engine';
+      }
+    };
+  }
 }
 
 async function boot() {
@@ -530,6 +597,7 @@ function wire() {
   qs('#sheet-backdrop').onclick = closeSheet;
   qs('#term-back').onclick = closeTerminal;
   qs('#btn-refresh').onclick = () => { loadContainers(); toast('已刷新'); };
+  qs('#btn-docker-refresh').onclick = () => { loadDocker(); toast('已刷新'); };
   qs('#distro-search').oninput = renderDistros;
   qsa('#region-segment button').forEach((b) => b.onclick = async () => {
     qsa('#region-segment button').forEach((x) => x.classList.remove('on'));

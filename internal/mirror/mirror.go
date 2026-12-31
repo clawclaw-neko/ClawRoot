@@ -210,7 +210,11 @@ func Resolve(d *catalog.Distro, release, arch string, providers []catalog.Provid
 				opts.Log("  probe %s %s/%s", p.ID, d.ID, rel)
 			}
 			dates, err := Dates(p, d.LXC, rel, arch)
-			if err != nil || len(dates) == 0 {
+			if err != nil {
+				failures = append(failures, fmt.Sprintf("%s %s/%s: %v", p.ID, d.ID, rel, err))
+				continue
+			}
+			if len(dates) == 0 {
 				failures = append(failures, fmt.Sprintf("%s %s/%s: no build", p.ID, d.ID, rel))
 				continue
 			}

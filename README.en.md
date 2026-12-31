@@ -27,6 +27,7 @@ A proot container manager for Android and Termux, rewritten around a Go engine (
 - **Keep-alive**: the settings page shows the battery-optimisation state and requests the ignore-battery-optimisation permission so the engine is not killed.
 - **Toolbox**: sudo user, root rename, common tools, mirrors, XFCE + VNC desktop, timezone, hostname, cleanup, locale and backup — all kept.
 - **Windows desktop build**: a native Win32 GUI plus setup installer; MSYS2 runs natively without WSL, while other Linux distributions run through WSL.
+- **Docker environment**: the Android app provides Docker CLI / remote-host guidance; the Linux build installs host Docker Engine; the Windows build offers WSL Docker Engine and Docker Desktop entries.
 - **New icon**: an adaptive vector icon with a claw mark and a terminal prompt over an ember-to-ink gradient.
 
 ## Android app
@@ -76,6 +77,7 @@ The Windows build has two runtimes: **MSYS2** runs natively as a POSIX environme
 3. On first launch choose **MSYS2** for the native runtime, or choose Debian, Ubuntu, Alpine, Arch, Fedora, etc.; ClawRoot downloads the LXC image and imports it with `wsl --import` as a WSL distribution named `ClawRoot-<container>`.
 4. The Containers page opens terminals, browses files and removes containers; WSL containers are accessible through `\\wsl$\<distro>\`. The toolbox detects apt / apk / pacman / dnf / zypper / xbps and provides common commands, sudo users, root rename, timezone, cleanup, fonts and the desktop VNC setup.
 5. Connect to the VNC desktop at `127.0.0.1:5901`. `clawroot.exe` is the console CLI for cmd/PowerShell and shares the same engine as the GUI.
+6. The Docker page can create an Ubuntu Docker environment, install Docker Engine into an existing WSL container, or download and launch the Docker Desktop installer.
 
 WSL containers do not yet support integrity check/repair or backup. Unsigned setup programs can trigger SmartScreen; choose "More info → Run anyway", or use the ZIP build. The GUI and setup use the Windows GUI subsystem and embed the Common Controls 6 manifest and the ClawRoot icon.
 

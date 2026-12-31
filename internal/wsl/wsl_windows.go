@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"unicode/utf16"
 	"unicode/utf8"
 )
@@ -82,8 +83,13 @@ func decodeOutput(b []byte) string {
 	return strings.TrimSpace(string(b))
 }
 
+func hideWindow(cmd *exec.Cmd) *exec.Cmd {
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	return cmd
+}
+
 func run(args ...string) (string, error) {
-	cmd := withEnv(exec.Command(wslExe(), args...))
+	cmd := hideWindow(withEnv(exec.Command(wslExe(), args...)))
 	out, err := cmd.CombinedOutput()
 	text := decodeOutput(out)
 	if err != nil {
@@ -165,7 +171,7 @@ func Command(distro, workDir string, argv []string) *exec.Cmd {
 	}
 	args = append(args, "--")
 	args = append(args, argv...)
-	return withEnv(exec.Command(wslExe(), args...))
+	return hideWindow(withEnv(exec.Command(wslExe(), args...)))
 }
 
 // ShellCommandBase64 wraps a shell script so it can cross the Windows/WSL

@@ -22,6 +22,7 @@ import android.widget.TextView;
 import io.clawroot.app.ui.Anim;
 import io.clawroot.app.ui.Backdrop;
 import io.clawroot.app.ui.ContainersPane;
+import io.clawroot.app.ui.DockerPane;
 import io.clawroot.app.ui.FilesPane;
 import io.clawroot.app.ui.InstallPane;
 import io.clawroot.app.ui.SettingsPane;
@@ -31,7 +32,7 @@ import io.clawroot.app.ui.ToolsSheet;
 import io.clawroot.app.ui.Ui;
 
 /**
- * ClawRoot home: hero header, four workspaces and a floating navigation dock.
+ * ClawRoot home: hero header, five workspaces and a floating navigation dock.
  * All screens are native views built from {@link Ui}; there is no WebView and
  * no blur/glass effect anywhere in the shell.
  */
@@ -40,9 +41,10 @@ public class MainActivity extends Activity {
     public static final int TAB_CONTAINERS = 0;
     public static final int TAB_INSTALL = 1;
     public static final int TAB_FILES = 2;
-    public static final int TAB_SETTINGS = 3;
-    private static final String[] TAB_LABELS = {"容器", "安装", "文件", "设置"};
-    private static final String[] TAB_GLYPHS = {"▣", "＋", "▤", "⚙"};
+    public static final int TAB_DOCKER = 3;
+    public static final int TAB_SETTINGS = 4;
+    private static final String[] TAB_LABELS = {"容器", "安装", "文件", "Docker", "设置"};
+    private static final String[] TAB_GLYPHS = {"▣", "＋", "▤", "◈", "⚙"};
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private FrameLayout content;
@@ -59,6 +61,7 @@ public class MainActivity extends Activity {
     private ContainersPane containersPane;
     private InstallPane installPane;
     private FilesPane filesPane;
+    private DockerPane dockerPane;
     private SettingsPane settingsPane;
     private View bootView;
 
@@ -243,12 +246,14 @@ public class MainActivity extends Activity {
         containersPane = new ContainersPane(this);
         installPane = new InstallPane(this);
         filesPane = new FilesPane(this);
+        dockerPane = new DockerPane(this);
         settingsPane = new SettingsPane(this);
         FrameLayout.LayoutParams fill = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         content.addView(containersPane.view(), fill);
         content.addView(installPane.view(), fill);
         content.addView(filesPane.view(), fill);
+        content.addView(dockerPane.view(), fill);
         content.addView(settingsPane.view(), fill);
 
         bootView = buildBootView();
@@ -611,6 +616,7 @@ public class MainActivity extends Activity {
         View[] views = {containersPane == null ? null : containersPane.view(),
                 installPane == null ? null : installPane.view(),
                 filesPane == null ? null : filesPane.view(),
+                dockerPane == null ? null : dockerPane.view(),
                 settingsPane == null ? null : settingsPane.view()};
         for (int i = 0; i < views.length; i++) {
             View view = views[i];
@@ -645,6 +651,10 @@ public class MainActivity extends Activity {
                 installPane.refresh();
             } else if (tab == TAB_FILES) {
                 filesPane.refresh();
+            } else if (tab == TAB_DOCKER) {
+                if (dockerPane != null) {
+                    dockerPane.refresh();
+                }
             } else if (tab == TAB_SETTINGS) {
                 settingsPane.refresh();
             }

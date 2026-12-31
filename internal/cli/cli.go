@@ -41,6 +41,7 @@ var commands = map[string]func([]string) int{
 	"mt":          cmdMt,
 	"drive":       cmdMt,
 	"serve":       cmdServe,
+	"docker":      cmdDocker,
 	"startup":     cmdStartup,
 	"completions": cmdCompletions,
 }

@@ -86,6 +86,7 @@ type regionEnv struct {
 	cat          *catalog.Catalog
 	distro       *catalog.Distro
 	preferredIDs []string
+	auto         bool
 }
 
 func resolveRegion(region string, providers []string) (*regionEnv, error) {
@@ -96,7 +97,9 @@ func resolveRegion(region string, providers []string) (*regionEnv, error) {
 	if region == "" {
 		region = cfg.Region
 	}
+	auto := false
 	if region == "auto" || region == "" {
+		auto = true
 		region = DetectRegion()
 	}
 	cat, err := catalog.Load()
@@ -105,11 +108,37 @@ func resolveRegion(region string, providers []string) (*regionEnv, error) {
 	}
 	list := append([]string{}, providers...)
 	list = append(list, cfg.Providers...)
-	return &regionEnv{cfg: cfg, region: region, cat: cat, preferredIDs: list}, nil
+	return &regionEnv{cfg: cfg, region: region, cat: cat, preferredIDs: list, auto: auto}, nil
 }
 
 func (r *regionEnv) providers() []catalog.Provider {
-	return r.cat.ProvidersFor(r.region, r.preferredIDs)
+	list := r.cat.ProvidersFor(r.region, r.preferredIDs)
+	if !r.auto {
+		return list
+	}
+	// "auto" means prefer the detected region, but never fail just because
+	// that region's mirrors are unreachable or missing a build. Try the other
+	// region's mirrors as a fallback.
+	out := make([]catalog.Provider, 0, len(list)+len(r.cat.Providers))
+	seen := make(map[string]bool, len(list)+len(r.cat.Providers))
+	add := func(p catalog.Provider) {
+		if seen[p.ID] {
+			return
+		}
+		seen[p.ID] = true
+		out = append(out, p)
+	}
+	for _, p := range list {
+		add(p)
+	}
+	other := "global"
+	if r.region == "global" {
+		other = "cn"
+	}
+	for _, p := range r.cat.ProvidersFor(other, nil) {
+		add(p)
+	}
+	return out
 }
 
 func ResolveImage(spec, release, region string, providers []string, mirrorID string, maxDates int, logf func(string, ...any)) (*catalog.Distro, *mirror.Image, string, error) {

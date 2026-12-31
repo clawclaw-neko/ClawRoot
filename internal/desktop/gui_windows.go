@@ -42,6 +42,17 @@ type mw struct {
 	toolLog   *walk.TextEdit
 	toolLabel *walk.Label
 
+	dockerInfo        *walk.Label
+	dockerTargets     *walk.ComboBox
+	dockerTargetModel *stringListModel
+	dockerName        *walk.LineEdit
+	dockerLog         *walk.TextEdit
+	dockerWSLBtn      *walk.PushButton
+	dockerEnvBtn      *walk.PushButton
+	dockerDesktopBtn  *walk.PushButton
+	dockerBusy        bool
+	dockerMu          sync.Mutex
+
 	filesPath  *walk.LineEdit
 	filesList  *walk.ListBox
 	filesModel *stringListModel
@@ -150,6 +161,7 @@ func newMainWindow() (*mw, error) {
 	}
 	m.model = &containerModel{}
 	m.filesModel = &stringListModel{}
+	m.dockerTargetModel = &stringListModel{}
 
 	win := MainWindow{
 		AssignTo: &m.MainWindow,
@@ -168,6 +180,7 @@ func newMainWindow() (*mw, error) {
 							m.containersPage(),
 							m.installPage(),
 							m.toolsPage(),
+							m.dockerPage(),
 							m.filesPage(),
 							m.settingsPage(),
 						},
@@ -184,6 +197,7 @@ func newMainWindow() (*mw, error) {
 	m.refreshContainers()
 	m.refreshInstall()
 	m.fillSettings()
+	m.refreshDocker()
 	return m, nil
 }
 
@@ -720,7 +734,7 @@ func (m *mw) filesPage() TabPage {
 
 func (m *mw) showFiles(name string) {
 	m.toolLabel.SetText("目标容器：" + name)
-	m.tabs.SetCurrentIndex(3)
+	m.tabs.SetCurrentIndex(4)
 	m.loadFiles("/")
 }
 

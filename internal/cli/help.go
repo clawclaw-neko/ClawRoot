@@ -43,6 +43,11 @@ INTEGRATION
   drive list                                Show the shared drive and container mirrors
   drive eject <name>                        Remove a container mirror from the shared drive
   serve [--port N] [--token T]              Start the local API for the Android app
+  docker status|install                      Docker environment status / Linux host install
+  docker env [name]                          Create an Ubuntu WSL Docker environment (Windows)
+  docker wsl <container>                     Install Docker Engine in a WSL container (Windows)
+  docker desktop                             Install Docker Desktop (Windows)
+  docker guide                               Show remote Docker access guidance
 
 MISC
   help | version | completions <shell>

@@ -27,6 +27,7 @@
 - **后台保活**：设置页显示电池优化状态，并可直接请求忽略电池优化，避免引擎被系统杀掉。
 - **工具箱**：新建 sudo 用户、修改 root 用户名、常用命令、镜像源、XFCE + VNC 桌面、时区、主机名、清理空间、中文环境、备份，全部保留。
 - **Windows 桌面版**：原生 Win32 GUI 与 setup 安装程序；MSYS2 无需 WSL 即可运行，其他 Linux 发行版通过 WSL 安装。
+- **Docker 环境**：Android 端提供 Docker CLI / 远程主机指引；Linux 端可安装宿主 Docker Engine；Windows 端支持 WSL Docker Engine 与 Docker Desktop 安装入口。
 - **内置图标**：全新的矢量自适应应用图标，爪痕 + 终端提示符，配暖橙渐变。
 
 ## 安卓应用
@@ -76,6 +77,7 @@ Windows 版有两条运行路径：**MSYS2** 作为原生 POSIX 运行时（不�
 3. 首次启动后在「安装」页选择 **MSYS2** 可直接安装；选择 Debian、Ubuntu、Alpine、Arch、Fedora 等发行版时，ClawRoot 会下载 LXC 镜像并通过 `wsl --import` 导入为 WSL 发行版（`ClawRoot-<容器名>`）。
 4. 「容器」页支持打开终端、浏览文件和删除；工具箱会自动识别 apt / apk / pacman / dnf / zypper / xbps，提供常用命令、sudo 用户、修改 root 用户名、时区、清理、字体和桌面 VNC 等操作。WSL 容器可通过 `\\wsl$\<发行版>\` 访问文件。
 5. VNC 桌面启动后连接 `127.0.0.1:5901`；`clawroot.exe` 可直接在 cmd / PowerShell 中使用，与 GUI 共用同一个引擎。
+6. 「Docker」页可以新建 Ubuntu Docker 环境、向已有 WSL 容器安装 Docker Engine，或下载并启动 Docker Desktop 安装器。
 
 WSL 容器目前不支持完整性检查/修复和备份。未签名的 setup 可能被 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可，或者直接使用 ZIP 版。GUI 和 setup 使用 Windows GUI 子系统，并内嵌 Common Controls 6 manifest 与 ClawRoot 图标。
 
